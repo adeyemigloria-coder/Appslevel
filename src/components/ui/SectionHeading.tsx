@@ -1,0 +1,75 @@
+import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
+import { fadeUp, stagger, viewportOnce } from '../../lib/motion'
+import { cn } from '../../lib/cn'
+import { Eyebrow } from './Eyebrow'
+
+interface SectionHeadingProps {
+  eyebrow?: string
+  eyebrowIcon?: boolean
+  title: ReactNode
+  description?: ReactNode
+  align?: 'left' | 'center'
+  onDark?: boolean
+  className?: string
+  maxWidth?: string
+}
+
+export function SectionHeading({
+  eyebrow,
+  eyebrowIcon = false,
+  title,
+  description,
+  align = 'center',
+  onDark = false,
+  className,
+  maxWidth = 'max-w-2xl',
+}: SectionHeadingProps) {
+  return (
+    <motion.div
+      variants={stagger(0.1)}
+      initial="hidden"
+      whileInView="show"
+      viewport={viewportOnce}
+      className={cn(
+        align === 'center' ? 'mx-auto flex flex-col items-center text-center' : 'text-left',
+        align === 'center' && maxWidth,
+        className,
+      )}
+    >
+      {eyebrow && (
+        <motion.div variants={fadeUp} className="mb-5">
+          <Eyebrow onDark={onDark} icon={eyebrowIcon}>
+            {eyebrow}
+          </Eyebrow>
+        </motion.div>
+      )}
+      <motion.h2
+        variants={fadeUp}
+        className={cn(
+          'text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-[42px]',
+          onDark ? 'text-white' : 'text-foreground',
+        )}
+      >
+        {title}
+      </motion.h2>
+      {description && (
+        <motion.p
+          variants={fadeUp}
+          className={cn(
+            'mt-4 text-md sm:text-lg',
+            onDark ? 'text-white/70' : 'text-muted',
+            align === 'center' && 'mx-auto max-w-xl',
+          )}
+        >
+          {description}
+        </motion.p>
+      )}
+    </motion.div>
+  )
+}
+
+/** Blue accent word for use inside headings. */
+export function Accent({ children }: { children: ReactNode }) {
+  return <span className="text-accent">{children}</span>
+}

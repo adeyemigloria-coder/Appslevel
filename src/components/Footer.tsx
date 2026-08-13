@@ -1,0 +1,133 @@
+import { motion } from 'framer-motion'
+import { Linkedin, Instagram, Twitter } from 'lucide-react'
+import { Logo } from './Logo'
+import { Button } from './Button'
+import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+
+const columns = [
+  { title: 'Company', links: ['About', 'Growth Partner', 'Contact', 'FAQs'] },
+  { title: 'Support', links: ['Privacy Policy', 'Terms of Service'] },
+]
+
+const socials = [
+  { icon: Linkedin, label: 'LinkedIn' },
+  { icon: Instagram, label: 'Instagram' },
+  { icon: Twitter, label: 'X' },
+]
+
+// Blue CTA + footer content share this width — inset further than the grey background.
+const inner =
+  'mx-auto w-[calc(100%-32px)] max-w-[1712px] sm:w-[calc(100%-128px)] lg:w-[calc(100%-208px)]'
+
+export function Footer() {
+  return (
+    <footer className="relative isolate pt-6 sm:pt-10">
+      {/* Layer 2 — Blue CTA panel, sits above the grey background. */}
+      <div className={`relative z-20 ${inner}`}>
+        <div className="relative overflow-hidden rounded-[24px] bg-accent px-6 py-20 text-center sm:px-16 sm:py-28">
+          {/* Subtle grid texture (scrolling ticker), clipped by the rounded CTA. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 flex h-full w-max cta-ticker"
+          >
+            {[0, 1, 2].map((i) => (
+              <img
+                key={i}
+                src="/assets/footer-cta.jpg"
+                alt=""
+                draggable={false}
+                className="h-full w-auto max-w-none select-none"
+              />
+            ))}
+          </div>
+
+          <motion.div
+            variants={stagger(0.12)}
+            initial="hidden"
+            whileInView="show"
+            viewport={viewportOnce}
+            className="relative mx-auto max-w-2xl"
+          >
+            <motion.h2
+              variants={fadeUp}
+              className="text-3xl font-semibold tracking-[-0.02em] text-white sm:text-[48px] sm:leading-[1.1]"
+            >
+              Ready to Advance
+              <br /> Your Career?
+            </motion.h2>
+
+            <motion.p
+              variants={fadeUp}
+              className="mx-auto mt-5 max-w-[640px] text-md text-white/80 sm:text-lg"
+            >
+              Build the analytics skills that companies value most through real projects, real
+              data, and a clear, practical learning system.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="mt-9 flex justify-center">
+              <Button href="#programs" size="lg" variant="white">
+                Explore our Programs
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Layers 0 + 1 — the grey background bleeds up behind the CTA's lower half
+          and the footer content sits on top of it. */}
+      <div className="relative z-0 -mt-[150px] sm:-mt-[220px]">
+        {/* Layer 0 — grey background: ~24px viewport margins, rounded (incl. bottom). */}
+        <div
+          aria-hidden
+          className="absolute inset-x-4 bottom-4 top-0 rounded-[24px] bg-[#FAFBFA] sm:inset-x-6 sm:bottom-6"
+        />
+
+        {/* Layer 1 — footer content. */}
+        <div className={`relative z-10 ${inner} pb-20 pt-[200px] sm:pb-28 sm:pt-[300px]`}>
+          <div className="grid gap-12 md:grid-cols-[1.5fr_1fr]">
+            {/* Brand */}
+            <div>
+              <Logo />
+              <p className="mt-5 max-w-[320px] text-md leading-relaxed text-muted">
+                Learn data analytics. Understand business. Make better decisions.
+              </p>
+              <div className="mt-6 flex items-center gap-3">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href="#"
+                    aria-label={s.label}
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-white transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    <s.icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Navigation */}
+            <nav className="flex gap-16 sm:justify-end sm:gap-24">
+              {columns.map((col) => (
+                <div key={col.title}>
+                  <h3 className="text-md font-semibold text-foreground">{col.title}</h3>
+                  <ul className="mt-5 space-y-4">
+                    {col.links.map((link) => (
+                      <li key={link}>
+                        <a
+                          href="#"
+                          className="text-md text-muted transition-colors duration-200 hover:text-accent"
+                        >
+                          {link}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}

@@ -1,0 +1,86 @@
+import { motion } from 'framer-motion'
+import { SectionHeading } from './ui/SectionHeading'
+import { ProcessConnector } from './howitworks/ProcessConnector'
+import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+
+interface Step {
+  card: string
+  title: string
+  description: string
+}
+
+// Supporting text blocks (HTML) — one per prebuilt card SVG.
+const steps: Step[] = [
+  {
+    card: '/assets/hiw-card-1.svg',
+    title: 'Start with core program',
+    description:
+      'Learn to read data, frame problems, and reason to a decision through real business scenarios in the Decision Room.',
+  },
+  {
+    card: '/assets/hiw-card-2.svg',
+    title: 'Specialize in an industry track',
+    description:
+      'Apply your skills to the tools, metrics, and judgment calls specific to the field you want to work in.',
+  },
+  {
+    card: '/assets/hiw-card-3.svg',
+    title: 'Get hired, and grow',
+    description:
+      'Apply for roles with a portfolio that proves your skills while you refer others and earn as they join.',
+  },
+]
+
+export function HowItWorks() {
+  return (
+    <section id="how-it-works" className="py-20 sm:py-24 lg:py-28">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="How It Works"
+          title="A smarter way to learn and build analytics experience"
+          description="Everything flows through one connected learning experience — build foundational skills, specialize in an industry, and turn what you learn into practical experience."
+        />
+
+        {/* Process frame: connector sits behind the card grid and flows through the steps. */}
+        <div className="relative mt-16">
+          {/* Connector (base grey + animated blue) — desktop only, behind the cards.
+              Width is 2/3 of the frame so its three low points align with the card centres. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden lg:block"
+          >
+            <ProcessConnector className="mx-auto block h-auto w-2/3" />
+          </div>
+
+          {/* Cards (prebuilt SVG assets) + supporting text, one column each. */}
+          <motion.div
+            variants={stagger(0.12)}
+            initial="hidden"
+            whileInView="show"
+            viewport={viewportOnce}
+            className="relative z-10 grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-3 lg:pt-10"
+          >
+            {steps.map((step) => (
+              <motion.div key={step.title} variants={fadeUp} className="flex flex-col">
+                <img
+                  src={step.card}
+                  alt={`${step.title} — step illustration`}
+                  className="mx-auto h-auto w-full max-w-[420px] lg:max-w-none"
+                  loading="lazy"
+                />
+                <div className="mt-9">
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                    {step.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}
