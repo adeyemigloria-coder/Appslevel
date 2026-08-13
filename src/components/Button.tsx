@@ -1,8 +1,9 @@
 import { forwardRef, useState } from 'react'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '../lib/cn'
+import { isInternal, navigate } from '../lib/router'
 
 type Variant = 'primary' | 'secondary' | 'text' | 'white'
 type Size = 'md' | 'lg'
@@ -92,8 +93,14 @@ export const Button = forwardRef<HTMLButtonElement & HTMLAnchorElement, ButtonPr
     )
 
     if (href) {
+      // Route internal destinations ("/contact", "/#programs") client-side.
+      const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+        if (!isInternal(href) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+        e.preventDefault()
+        navigate(href)
+      }
       return (
-        <a ref={ref} href={href} className={classes} {...hoverHandlers}>
+        <a ref={ref} href={href} className={classes} onClick={onClick} {...hoverHandlers}>
           {content}
         </a>
       )

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from './ui/SectionHeading'
+import { Link } from '../lib/router'
 
 interface QA {
   q: string
@@ -132,12 +133,12 @@ export function FAQ() {
                   Still have questions? Our support team is here to help you understand the program,
                   get started, and make the most of your learning experience.
                 </p>
-                <a
-                  href="#programs"
+                <Link
+                  to="/contact"
                   className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-white"
                 >
                   Contact us <ArrowUpRight className="h-4 w-4" />
-                </a>
+                </Link>
               </div>
             </div>
           </div>

@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { Button } from './Button'
 import { Logo } from './Logo'
+import { Link } from '../lib/router'
 import { cn } from '../lib/cn'
 
 const links = [
-  { label: 'Platform', href: '#programs' },
-  { label: 'Learning', href: '#how-it-works' },
+  { label: 'Platform', href: '/#programs' },
+  { label: 'Learning', href: '/#how-it-works' },
 ]
 
 export function Navigation() {
@@ -58,16 +59,16 @@ export function Navigation() {
             <ul className="flex items-center gap-6">
               {links.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="text-sm font-medium text-foreground/80 transition-colors duration-200 hover:text-accent"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
-            <Button href="#programs" size="md">
+            <Button href="/#programs" size="md">
               Get Started
             </Button>
           </div>
@@ -95,18 +96,18 @@ export function Navigation() {
                 <ul className="flex flex-col">
                   {links.map((link) => (
                     <li key={link.href}>
-                      <a
-                        href={link.href}
+                      <Link
+                        to={link.href}
                         onClick={() => setOpen(false)}
                         className="block border-b border-border/60 py-3.5 text-lg font-medium text-foreground"
                       >
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
                 <div className="pt-4">
-                  <Button href="#programs" size="lg" fullWidthMobile onClick={() => setOpen(false)}>
+                  <Button href="/#programs" size="lg" fullWidthMobile onClick={() => setOpen(false)}>
                     Get Started
                   </Button>
                 </div>

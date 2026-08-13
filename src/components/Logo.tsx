@@ -1,8 +1,9 @@
 import { cn } from '../lib/cn'
+import { Link } from '../lib/router'
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <a href="#top" className={cn('flex items-center gap-2', className)} aria-label="AppsLevel home">
+    <Link to="/" className={cn('flex items-center gap-2', className)} aria-label="AppsLevel home">
       <img
         src="/assets/logo-full.png"
         alt="AppsLevel"
@@ -10,6 +11,6 @@ export function Logo({ className }: { className?: string }) {
         height={168}
         className="h-7 w-auto"
       />
-    </a>
+    </Link>
   )
 }
