@@ -111,7 +111,7 @@ export function GrowthPartnerPage() {
               </motion.p>
               <motion.div variants={springUp} className="mt-9">
                 <Button href="/contact" size="lg">
-                  Apply to Become a Partner
+                  Register to Become a Partner
                 </Button>
               </motion.div>
               <motion.div variants={springUp} className="mt-8 flex items-center gap-4">
