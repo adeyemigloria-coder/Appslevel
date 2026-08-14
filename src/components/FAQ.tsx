@@ -119,12 +119,12 @@ export function FAQ({
               title="Got Questions?"
               description={description}
             />
-            <a
-              href="#programs"
+            <Link
+              to="/faqs"
               className="mt-5 inline-block text-sm font-semibold text-accent hover:text-accent-dark"
             >
               View all FAQs
-            </a>
+            </Link>
 
             <div className="relative mt-8 overflow-hidden rounded-xl">
               <img

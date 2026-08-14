@@ -8,7 +8,7 @@ import { cn } from '../lib/cn'
 
 const links = [
   { label: 'Platform', href: '/platform' },
-  { label: 'Learning', href: '/#how-it-works' },
+  { label: 'Learning', href: '/' },
 ]
 
 export function Navigation() {

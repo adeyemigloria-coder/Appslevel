@@ -5,6 +5,9 @@ import { ContactPage } from './pages/ContactPage'
 import { AboutPage } from './pages/AboutPage'
 import { PlatformPage } from './pages/PlatformPage'
 import { GrowthPartnerPage } from './pages/GrowthPartnerPage'
+import { FaqsPage } from './pages/FaqsPage'
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
+import { TermsOfServicePage } from './pages/TermsOfServicePage'
 import { useLocation } from './lib/router'
 
 function Page({ path }: { path: string }) {
@@ -12,6 +15,9 @@ function Page({ path }: { path: string }) {
   if (path === '/about') return <AboutPage />
   if (path === '/platform') return <PlatformPage />
   if (path === '/growth-partner') return <GrowthPartnerPage />
+  if (path === '/faqs') return <FaqsPage />
+  if (path === '/privacy-policy') return <PrivacyPolicyPage />
+  if (path === '/terms-of-service') return <TermsOfServicePage />
   return <HomePage />
 }
 

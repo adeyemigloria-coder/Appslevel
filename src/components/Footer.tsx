@@ -12,14 +12,14 @@ const columns = [
       { label: 'About', href: '/about' },
       { label: 'Growth Partner', href: '/growth-partner' },
       { label: 'Contact', href: '/contact' },
-      { label: 'FAQs', href: '#' },
+      { label: 'FAQs', href: '/faqs' },
     ],
   },
   {
     title: 'Support',
     links: [
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Terms of Service', href: '#' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Terms of Service', href: '/terms-of-service' },
     ],
   },
 ]
