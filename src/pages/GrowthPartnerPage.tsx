@@ -142,17 +142,17 @@ export function GrowthPartnerPage() {
               <img
                 src="/assets/gp-hero.jpg"
                 alt="Growth partners learning together"
-                className="aspect-[4/5] w-full rounded-xl object-cover"
+                className="aspect-[4/5] w-full rounded-[10px] object-cover"
                 loading="eager"
               />
-              <div className="absolute -bottom-6 left-4 right-4 rounded-xl border border-border bg-white p-5 shadow-card-lg sm:left-6 sm:right-auto sm:w-[320px]">
+              <div className="absolute -bottom-6 left-4 right-4 rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-5 shadow-card-lg sm:right-auto sm:w-[300px] sm:-left-16 lg:-left-28">
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-semibold text-foreground">Your Growth Dashboard</p>
                   <span className="text-xs font-semibold text-accent">View</span>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   {dashboardStats.map((s) => (
-                    <div key={s.label} className="rounded-xl bg-surface p-3">
+                    <div key={s.label} className="rounded-[10px] bg-surface p-3">
                       <p className="text-[11px] text-muted">{s.label}</p>
                       <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
                         {s.value}
@@ -185,7 +185,7 @@ export function GrowthPartnerPage() {
               <motion.div
                 key={s.n}
                 variants={springUp}
-                className="rounded-xl border border-border bg-surface/50 p-8"
+                className="rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-8"
               >
                 <span className="text-2xl font-semibold text-accent">{s.n}</span>
                 <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-foreground">
@@ -221,15 +221,15 @@ export function GrowthPartnerPage() {
             {/* Individuals */}
             <motion.div
               variants={springUp}
-              className="flex flex-col rounded-xl border border-border bg-white p-8"
+              className="flex flex-col rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-8"
             >
               <h3 className="text-xl font-semibold tracking-tight text-foreground">Individuals</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                 Earn as you introduce friends, family, and your wider network to AppsLevel. A simple
                 way to build recurring income around something you’re already excited to share.
               </p>
-              <div className="mt-6 rounded-xl border border-border bg-surface/50 p-4">
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-white px-3 py-2">
+              <div className="mt-6 rounded-[10px] border border-border bg-surface/50 p-4">
+                <div className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-white px-3 py-2">
                   <span className="truncate text-sm text-muted">appslvl.co/your-link</span>
                   <button className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent">
                     <Copy className="h-3.5 w-3.5" /> Copy
@@ -250,14 +250,14 @@ export function GrowthPartnerPage() {
             {/* Students */}
             <motion.div
               variants={springUp}
-              className="flex flex-col rounded-xl border border-border bg-white p-8"
+              className="flex flex-col rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-8"
             >
               <h3 className="text-xl font-semibold tracking-tight text-foreground">Students</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                 Turn your campus into a launchpad. Help classmates build in-demand data skills,
                 sharpen your own portfolio, and earn steady rewards while you study.
               </p>
-              <div className="mt-6 rounded-xl border border-border bg-surface/50 p-4">
+              <div className="mt-6 rounded-[10px] border border-border bg-surface/50 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted">Campus referrals</span>
                   <span className="text-sm font-semibold text-foreground">8 / 20</span>
@@ -271,14 +271,14 @@ export function GrowthPartnerPage() {
             {/* Organisations */}
             <motion.div
               variants={springUp}
-              className="flex flex-col rounded-xl border border-border bg-white p-8"
+              className="flex flex-col rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-8"
             >
               <h3 className="text-xl font-semibold tracking-tight text-foreground">Organisations</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                 Upskill your team or organisation with AppsLevel and earn ongoing rewards as your
                 members keep learning and growing together.
               </p>
-              <div className="mt-6 rounded-xl border border-border bg-surface/50 p-4">
+              <div className="mt-6 rounded-[10px] border border-border bg-surface/50 p-4">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <p className="text-xs text-muted">Active learners</p>
