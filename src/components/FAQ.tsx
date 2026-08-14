@@ -4,12 +4,12 @@ import { ChevronDown, ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from './ui/SectionHeading'
 import { Link } from '../lib/router'
 
-interface QA {
+export interface QA {
   q: string
   a: string
 }
 
-const faqs: QA[] = [
+const defaultFaqs: QA[] = [
   {
     q: 'What is the AppsLevel Learning Program?',
     a: "AppsLevel is a guided learning program that teaches you how to think like an analyst. Through interactive lessons, real business scenarios, AI-powered coaching, and hands-on exercises, you'll learn how to use data to answer business questions and make confident decisions.",
@@ -98,7 +98,13 @@ function FAQItem({
   )
 }
 
-export function FAQ() {
+export function FAQ({
+  items = defaultFaqs,
+  description = 'Everything you need to know about the AppsLevel Learning Program — from course structure and prerequisites to practical projects and career opportunities.',
+}: {
+  items?: QA[]
+  description?: string
+} = {}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
@@ -111,7 +117,7 @@ export function FAQ() {
               align="left"
               eyebrow="FAQs"
               title="Got Questions?"
-              description="Everything you need to know about the AppsLevel Learning Program — from course structure and prerequisites to practical projects and career opportunities."
+              description={description}
             />
             <a
               href="#programs"
@@ -151,7 +157,7 @@ export function FAQ() {
             variants={{ show: { transition: { staggerChildren: 0.12 } } }}
             className="space-y-3"
           >
-            {faqs.map((item, i) => (
+            {items.map((item, i) => (
               <FAQItem
                 key={item.q}
                 item={item}

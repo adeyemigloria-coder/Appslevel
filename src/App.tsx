@@ -4,12 +4,14 @@ import { HomePage } from './pages/HomePage'
 import { ContactPage } from './pages/ContactPage'
 import { AboutPage } from './pages/AboutPage'
 import { PlatformPage } from './pages/PlatformPage'
+import { GrowthPartnerPage } from './pages/GrowthPartnerPage'
 import { useLocation } from './lib/router'
 
 function Page({ path }: { path: string }) {
   if (path === '/contact') return <ContactPage />
   if (path === '/about') return <AboutPage />
   if (path === '/platform') return <PlatformPage />
+  if (path === '/growth-partner') return <GrowthPartnerPage />
   return <HomePage />
 }
 

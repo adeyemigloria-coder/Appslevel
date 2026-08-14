@@ -10,7 +10,7 @@ const columns = [
     title: 'Company',
     links: [
       { label: 'About', href: '/about' },
-      { label: 'Growth Partner', href: '#' },
+      { label: 'Growth Partner', href: '/growth-partner' },
       { label: 'Contact', href: '/contact' },
       { label: 'FAQs', href: '#' },
     ],

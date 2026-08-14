@@ -50,6 +50,41 @@ const features = [
   },
 ]
 
+const faqs = [
+  {
+    q: 'What is AppsLevel?',
+    a: 'AppsLevel is an analytics and AI platform that helps mobile and console game studios understand, engage, and retain players by combining behavioural insights, churn prediction, and monetisation analysis in one place.',
+  },
+  {
+    q: 'Who is AppsLevel for?',
+    a: 'AppsLevel is designed for game product managers, data analysts, and LiveOps teams who want to quickly identify player behaviour shifts, understand why they happen, and take action to improve engagement and revenue.',
+  },
+  {
+    q: 'What data sources can I connect?',
+    a: 'You can integrate AppsLevel with your in-game event data, user acquisition campaigns, app store data, and internal CRM or monetisation systems via SDK or API.',
+  },
+  {
+    q: 'How does AppsLevel’s AI detect churn or anomalies?',
+    a: 'Our AI models analyse player actions, session frequency, spending patterns, and engagement signals to predict early churn risks and identify the key drivers behind them.',
+  },
+  {
+    q: 'Is my data secure?',
+    a: 'Absolutely. AppsLevel uses enterprise-grade encryption and complies with major privacy standards (GDPR, CCPA) to ensure your data is protected end-to-end.',
+  },
+  {
+    q: 'How is AppsLevel priced?',
+    a: 'We offer flexible plans based on monthly active users (MAUs) and the number of connected apps. Custom enterprise pricing is also available.',
+  },
+  {
+    q: 'How can I get started?',
+    a: 'You can request early access, and our team will guide you through onboarding, data integration, and initial dashboard setup within days.',
+  },
+  {
+    q: 'Does AppsLevel work for non-gaming apps?',
+    a: 'Yes — while optimized for games, AppsLevel’s insights framework also supports eCommerce, media, fintech and other genres of apps.',
+  },
+]
+
 const packs = [
   {
     icon: Gauge,
@@ -226,7 +261,10 @@ export function PlatformPage() {
         </div>
       </section>
 
-      <FAQ />
+      <FAQ
+        items={faqs}
+        description="Everything you need to know about the AppsLevel platform — from data sources and security to pricing and getting started."
+      />
     </main>
   )
 }
