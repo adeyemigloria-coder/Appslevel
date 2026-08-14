@@ -159,7 +159,7 @@ export function PlatformPage() {
       {/* Feature sections — visuals are grey placeholders 1–4 for now */}
       <div className="py-12 sm:py-16">
         {features.map((f, i) => (
-          <section key={f.n} className="py-10 sm:py-14">
+          <section key={f.n} className="py-3">
             <div className="container-page">
               <div
                 className={cn(
