@@ -85,7 +85,7 @@ export function GrowthPartnerPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="pt-32 sm:pt-40 lg:pt-44">
+      <section className="pt-32 pb-20 sm:pt-40 sm:pb-24 lg:pt-44 lg:pb-28">
         <div className="container-page">
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             {/* Left: copy */}
