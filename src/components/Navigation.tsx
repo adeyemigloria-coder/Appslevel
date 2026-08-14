@@ -7,7 +7,7 @@ import { Link } from '../lib/router'
 import { cn } from '../lib/cn'
 
 const links = [
-  { label: 'Platform', href: '/#programs' },
+  { label: 'Platform', href: '/platform' },
   { label: 'Learning', href: '/#how-it-works' },
 ]
 

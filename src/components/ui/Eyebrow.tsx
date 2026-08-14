@@ -1,19 +1,23 @@
 import { BarChart3 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 /**
  * Pill-style eyebrow used across sections: light lavender chip with a small
  * brand icon and uppercase label. `onDark` renders the light-on-blue variant.
+ * Pass `iconComponent` to swap the glyph (e.g. a rocket for Core Values).
  */
 export function Eyebrow({
   children,
   onDark = false,
   icon = false,
+  iconComponent: Icon = BarChart3,
   className,
 }: {
   children: React.ReactNode
   onDark?: boolean
   icon?: boolean
+  iconComponent?: LucideIcon
   className?: string
 }) {
   return (
@@ -32,7 +36,7 @@ export function Eyebrow({
             onDark ? 'bg-white text-accent' : 'bg-accent text-white',
           )}
         >
-          <BarChart3 className="h-3 w-3" />
+          <Icon className="h-3 w-3" />
         </span>
       )}
       {children}

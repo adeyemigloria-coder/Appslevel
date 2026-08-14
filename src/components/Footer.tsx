@@ -2,11 +2,26 @@ import { motion } from 'framer-motion'
 import { Linkedin, Instagram, Twitter } from 'lucide-react'
 import { Logo } from './Logo'
 import { Button } from './Button'
+import { Link } from '../lib/router'
 import { fadeUp, stagger, viewportOnce } from '../lib/motion'
 
 const columns = [
-  { title: 'Company', links: ['About', 'Growth Partner', 'Contact', 'FAQs'] },
-  { title: 'Support', links: ['Privacy Policy', 'Terms of Service'] },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Growth Partner', href: '#' },
+      { label: 'Contact', href: '/contact' },
+      { label: 'FAQs', href: '#' },
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      { label: 'Privacy Policy', href: '#' },
+      { label: 'Terms of Service', href: '#' },
+    ],
+  },
 ]
 
 const socials = [
@@ -111,16 +126,23 @@ export function Footer() {
                 <div key={col.title}>
                   <h3 className="text-md font-semibold text-foreground">{col.title}</h3>
                   <ul className="mt-5 space-y-4">
-                    {col.links.map((link) => (
-                      <li key={link}>
-                        <a
-                          href="#"
-                          className="text-md text-muted transition-colors duration-200 hover:text-accent"
-                        >
-                          {link}
-                        </a>
-                      </li>
-                    ))}
+                    {col.links.map((link) => {
+                      const cls =
+                        'text-md text-muted transition-colors duration-200 hover:text-accent'
+                      return (
+                        <li key={link.label}>
+                          {link.href.startsWith('/') ? (
+                            <Link to={link.href} className={cls}>
+                              {link.label}
+                            </Link>
+                          ) : (
+                            <a href={link.href} className={cls}>
+                              {link.label}
+                            </a>
+                          )}
+                        </li>
+                      )
+                    })}
                   </ul>
                 </div>
               ))}
