@@ -17,7 +17,7 @@ function MiniCoreCard() {
           Program
         </p>
         <span className="inline-flex items-center rounded-md bg-[#fff3e6] px-2 py-1 text-[11px] font-semibold text-[#c2791b]">
-          Required first
+        Start here
         </span>
       </div>
       <p className="mt-3 text-xs font-medium text-foreground/80">Decision-Making with Data</p>
@@ -172,10 +172,10 @@ export function ProgramFoundation() {
             >
               <div>
                 <h3 className="text-xl font-semibold tracking-tight text-foreground">
-                  Master the fundamentals
+                Start with Decision Making with Data
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Start with modules of Decision Making with Data; the core skills every analytics
+                  Start with modules of Decision Making with Data,the core skills every analytics
                   role runs on.
                 </p>
               </div>
@@ -208,8 +208,8 @@ export function ProgramFoundation() {
               Analyze real data. Connect. Earn.
             </h3>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-              Work your own dataset, connect with real businesses, and earn through the Growth
-              Partner Program — experience you can actually show.
+            Work with your own data, connect with real businesses, and earn through the 
+            Growth Partner Program — building practical experience you can showcase on your resume.
             </p>
             <EarningsCard />
           </motion.div>
