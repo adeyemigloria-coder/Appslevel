@@ -189,10 +189,10 @@ export function ProgramFoundation() {
             >
               <div>
                 <h3 className="text-xl font-semibold tracking-tight text-foreground">
-                  Specialize in what you love
+                  Build your path to specialization
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Finish the core to unlock analyst tracks and go deep on the one that fits you.
+                  Complete the core, then go deeper into the analytics path that fits you.
                 </p>
               </div>
               <TrackRows />
