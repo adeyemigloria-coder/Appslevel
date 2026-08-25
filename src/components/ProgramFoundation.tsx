@@ -175,7 +175,7 @@ export function ProgramFoundation() {
                 Start with Decision Making with Data
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Start with modules of Decision Making with Data,the core skills every analytics
+                  Start with modules of Decision Making with Data, the core skills every analytics
                   role runs on.
                 </p>
               </div>

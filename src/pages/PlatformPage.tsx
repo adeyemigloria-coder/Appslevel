@@ -148,7 +148,7 @@ export function PlatformPage() {
               strategies for game studios.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-9">
-              <Button href="/#programs" size="lg">
+              <Button href="/learning#programs" size="lg">
                 Request Pilot Access
               </Button>
             </motion.div>

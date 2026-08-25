@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { isInternal, navigate } from '../lib/router'
 
-type Variant = 'primary' | 'secondary' | 'text' | 'white'
+type Variant = 'primary' | 'secondary' | 'text' | 'white' | 'glass'
 type Size = 'md' | 'lg'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -28,6 +28,7 @@ const variants: Record<Variant, string> = {
   white:
     'bg-white text-foreground hover:bg-white/90 active:scale-[0.98] shadow-[0_6px_18px_rgba(11,12,43,0.14)]',
   text: 'text-accent hover:text-accent-dark px-0 rounded-none',
+  glass: 'bg-white/15 text-white hover:bg-white/25 active:scale-[0.98]',
 }
 
 const sizes: Record<Size, string> = {

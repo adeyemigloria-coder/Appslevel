@@ -4,6 +4,7 @@ import { Logo } from './Logo'
 import { Button } from './Button'
 import { Link } from '../lib/router'
 import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+import { cn } from '../lib/cn'
 
 const columns = [
   {
@@ -34,10 +35,11 @@ const socials = [
 const inner =
   'mx-auto w-[calc(100%-32px)] max-w-[1712px] sm:w-[calc(100%-128px)] lg:w-[calc(100%-208px)]'
 
-export function Footer() {
+export function Footer({ showCta = true }: { showCta?: boolean }) {
   return (
     <footer className="relative isolate pt-6 sm:pt-10">
       {/* Layer 2 — Blue CTA panel, sits above the grey background. */}
+      {showCta && (
       <div className={`relative z-20 ${inner}`}>
         <div className="relative overflow-hidden rounded-[24px] bg-accent px-6 py-20 text-center sm:px-16 sm:py-28">
           {/* Subtle grid texture (scrolling ticker), clipped by the rounded CTA. */}
@@ -80,17 +82,19 @@ export function Footer() {
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-9 flex justify-center">
-              <Button href="#programs" size="lg" variant="white">
+              <Button href="/learning#programs" size="lg" variant="white">
                 Explore our Programs
               </Button>
             </motion.div>
           </motion.div>
         </div>
       </div>
+      )}
 
       {/* Layers 0 + 1 — the grey background bleeds up behind the CTA's lower half
-          and the footer content sits on top of it. */}
-      <div className="relative z-0 -mt-[150px] sm:-mt-[220px]">
+          and the footer content sits on top of it. When the CTA is hidden the
+          overlap offset is dropped so the footer starts with normal spacing. */}
+      <div className={cn('relative z-0', showCta && '-mt-[150px] sm:-mt-[220px]')}>
         {/* Layer 0 — grey background: ~24px viewport margins, rounded (incl. bottom). */}
         <div
           aria-hidden
@@ -98,7 +102,13 @@ export function Footer() {
         />
 
         {/* Layer 1 — footer content. */}
-        <div className={`relative z-10 ${inner} pb-20 pt-[200px] sm:pb-28 sm:pt-[300px]`}>
+        <div
+          className={cn(
+            'relative z-10 px-6 sm:px-0',
+            inner,
+            showCta ? 'pb-20 pt-[200px] sm:pb-28 sm:pt-[300px]' : 'pb-20 pt-20 sm:pb-28 sm:pt-24',
+          )}
+        >
           <div className="grid gap-12 md:grid-cols-[1.5fr_1fr]">
             {/* Brand */}
             <div>

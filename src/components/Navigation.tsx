@@ -8,7 +8,7 @@ import { cn } from '../lib/cn'
 
 const links = [
   { label: 'Platform', href: '/platform' },
-  { label: 'Learning', href: '/' },
+  { label: 'Learning', href: '/learning' },
 ]
 
 export function Navigation() {
@@ -68,7 +68,7 @@ export function Navigation() {
                 </li>
               ))}
             </ul>
-            <Button href="/#programs" size="md">
+            <Button href="/learning#programs" size="md">
               Get Started
             </Button>
           </div>
@@ -107,7 +107,7 @@ export function Navigation() {
                   ))}
                 </ul>
                 <div className="pt-4">
-                  <Button href="/#programs" size="lg" fullWidthMobile onClick={() => setOpen(false)}>
+                  <Button href="/learning#programs" size="lg" fullWidthMobile onClick={() => setOpen(false)}>
                     Get Started
                   </Button>
                 </div>
