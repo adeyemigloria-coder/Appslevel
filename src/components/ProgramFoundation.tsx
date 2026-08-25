@@ -134,7 +134,7 @@ function EarningsCard() {
 
 /* ---- Metrics ---- */
 const metrics = [
-  { value: 9, label: 'Modules in Decision Making with Data' },
+  { value: 6, label: 'Modules in Decision Making with Data' },
   { value: 2, label: 'Analyst tracks to specialize in' },
   { value: 12, suffix: 'k+', label: 'Learners building analytics careers' },
   { value: 100, suffix: '%', label: 'Skills you can verify and showcase' },
