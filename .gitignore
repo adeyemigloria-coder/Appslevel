@@ -18,6 +18,7 @@ vite.config.d.ts
 .DS_Store
 .vscode
 .idea
+.claude
 
 # Design references / working prompts
 Screenshots
