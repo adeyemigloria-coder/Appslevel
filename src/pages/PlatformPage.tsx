@@ -125,34 +125,55 @@ export function PlatformPage() {
 
   return (
     <main>
-      {/* Hero */}
+      {/* Hero — left copy, right dashboard mockup */}
       <section className="pt-32 sm:pt-40 lg:pt-44">
         <div className="container-page">
-          <motion.div
-            variants={stagger(0.12)}
-            initial="hidden"
-            animate="show"
-            className="mx-auto flex max-w-3xl flex-col items-center text-center"
-          >
-            <motion.h1
-              variants={fadeUp}
-              className="text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground sm:text-[52px]"
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            {/* Copy */}
+            <motion.div
+              variants={stagger(0.12)}
+              initial="hidden"
+              animate="show"
+              className="text-center lg:text-left"
             >
-              Understand, Engage, and Grow your Users
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              className="mx-auto mt-6 max-w-xl text-md text-muted sm:text-lg"
-            >
-              Spot player drop-offs, predict bugs early, and improve retention with data-driven
-              strategies for game studios.
-            </motion.p>
-            <motion.div variants={fadeUp} className="mt-9">
-              <Button href="/learning#programs" size="lg">
-                Request Pilot Access
-              </Button>
+              <motion.h1
+                variants={fadeUp}
+                className="text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground sm:text-[52px]"
+              >
+                Understand, Engage, and Grow your Users
+              </motion.h1>
+              <motion.p
+                variants={fadeUp}
+                className="mx-auto mt-6 max-w-xl text-md text-muted sm:text-lg lg:mx-0"
+              >
+                Spot player drop-offs, predict bugs early, and improve retention with data-driven
+                strategies for game studios.
+              </motion.p>
+              <motion.div variants={fadeUp} className="mt-9">
+                <Button href="/learning#programs" size="lg">
+                  Request Pilot Access
+                </Button>
+              </motion.div>
             </motion.div>
-          </motion.div>
+
+            {/* Dashboard mockup — springs in from the right, then gently floats */}
+            <motion.div
+              initial={{ opacity: 0, x: 64, scale: 0.94 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 120, damping: 20, mass: 1, delay: 0.15 }}
+              className="relative"
+            >
+              <motion.img
+                src="/assets/platform-hero.png"
+                alt="AppsLevel analytics dashboard showing retention, user metrics, and a mobile games breakdown"
+                width={3163}
+                height={2228}
+                className="h-auto w-full max-w-[640px] lg:max-w-none"
+                animate={{ y: [0, -12, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              />
+            </motion.div>
+          </div>
         </div>
       </section>
 

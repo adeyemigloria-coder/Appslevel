@@ -65,14 +65,14 @@ export function HowItWorks() {
                 <img
                   src={step.card}
                   alt={`${step.title} — step illustration`}
-                  className="mx-auto h-auto w-full max-w-[420px] lg:max-w-none"
+                  className="h-auto w-full"
                   loading="lazy"
                 />
                 <div className="mt-9">
-                  <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground md:text-2xl lg:text-lg">
                     {step.title}
                   </h3>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted md:mt-4 md:max-w-xl md:text-base lg:mt-3 lg:max-w-sm lg:text-sm">
                     {step.description}
                   </p>
                 </div>
