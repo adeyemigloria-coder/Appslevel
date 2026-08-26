@@ -69,6 +69,10 @@ const categories: { title: string; items: QA[] }[] = [
         q: 'What makes AppsLevel different from other online learning platforms?',
         a: 'AppsLevel is outcome-driven: you work with realistic data, build a portfolio you can show, and can earn through the Growth Partner Program — so you’re not just watching tutorials, you’re building real experience.',
       },
+      {
+        q: 'Do you offer a student discount?',
+        a: 'Yes. Verified students get AppsLevel Student for $19.99/month — 60% off the standard plan. Verify your student status with your institutional email when you are ready to subscribe.',
+      },
     ],
   },
   {
