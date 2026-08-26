@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { SectionHeading } from './ui/SectionHeading'
 import { ProcessConnector } from './howitworks/ProcessConnector'
-import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+import { fadeUp, stagger, viewportReveal } from '../lib/motion'
 
 interface Step {
   card: string
@@ -57,7 +57,7 @@ export function HowItWorks() {
             variants={stagger(0.12)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="relative z-10 grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-3 lg:pt-10"
           >
             {steps.map((step) => (

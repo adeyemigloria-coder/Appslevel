@@ -153,7 +153,7 @@ export function FAQ({
           <motion.div
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
             variants={{ show: { transition: { staggerChildren: 0.12 } } }}
             className="space-y-3"
           >

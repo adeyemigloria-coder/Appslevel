@@ -5,7 +5,7 @@ import { SectionHeading, Accent } from '../components/ui/SectionHeading'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { Button } from '../components/Button'
 import { FAQ } from '../components/FAQ'
-import { stagger, viewportOnce } from '../lib/motion'
+import { stagger, viewportReveal } from '../lib/motion'
 
 // Platform-style scroll-in: springs up from 150px with the given physics.
 const springUp = {
@@ -135,7 +135,7 @@ export function GrowthPartnerPage() {
             <motion.div
               initial={{ opacity: 0, y: 150 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ type: 'spring', stiffness: 320, damping: 70, mass: 1, delay: 0.15 }}
               className="relative mx-auto w-full max-w-md lg:mr-0"
             >
@@ -178,7 +178,7 @@ export function GrowthPartnerPage() {
             variants={stagger(0.08)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="mt-14 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4"
           >
             {steps.map((s) => (
@@ -215,7 +215,7 @@ export function GrowthPartnerPage() {
             variants={stagger(0.1)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="mt-14 grid gap-[18px] lg:grid-cols-3"
           >
             {/* Individuals */}

@@ -4,7 +4,7 @@ import { Check, Gauge, Coins, AlertTriangle, Zap, RefreshCw, Bug } from 'lucide-
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { Button } from '../components/Button'
 import { FAQ } from '../components/FAQ'
-import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+import { fadeUp, stagger, viewportReveal } from '../lib/motion'
 import { cn } from '../lib/cn'
 
 const features = [
@@ -195,7 +195,7 @@ export function PlatformPage() {
                   variants={stagger(0.08)}
                   initial="hidden"
                   whileInView="show"
-                  viewport={viewportOnce}
+                  viewport={viewportReveal}
                   className="w-full lg:flex-1"
                 >
                   <motion.h2
@@ -226,7 +226,7 @@ export function PlatformPage() {
                 <motion.div
                   initial={{ opacity: 0, y: 150, scale: 1 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 70, mass: 1, delay: 0.15 }}
                   className="w-full shrink-0 lg:w-auto"
                 >
@@ -262,7 +262,7 @@ export function PlatformPage() {
             variants={stagger(0.08)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="mt-14 flex flex-wrap justify-center gap-6"
           >
             {packs.map((p) => (

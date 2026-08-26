@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
-import { stagger, viewportOnce } from '../lib/motion'
+import { stagger, viewportReveal } from '../lib/motion'
 
 interface QA {
   q: string
@@ -181,7 +181,7 @@ export function FaqsPage() {
                   variants={stagger(0.12)}
                   initial="hidden"
                   whileInView="show"
-                  viewport={viewportOnce}
+                  viewport={viewportReveal}
                   className="mt-5 space-y-3"
                 >
                   {cat.items.map((item) => (

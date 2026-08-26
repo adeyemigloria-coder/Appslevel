@@ -37,7 +37,7 @@ export function RadialGauge({ value, label, ticks = 60, size = 200 }: RadialGaug
               strokeLinecap="round"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ once: false, amount: 0.6 }}
               transition={{ delay: on ? i * 0.012 : 0, duration: 0.2 }}
             />
           )

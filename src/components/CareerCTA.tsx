@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Button } from './Button'
-import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+import { fadeUp, stagger, viewportReveal } from '../lib/motion'
 
 export function CareerCTA() {
   return (
@@ -24,7 +24,7 @@ export function CareerCTA() {
             variants={stagger(0.12)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="relative mx-auto max-w-2xl"
           >
             <motion.h2

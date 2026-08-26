@@ -36,7 +36,7 @@ export function ProgressBar({
         className={cn('h-full rounded-full', colorMap[color], barClassName)}
         initial={{ width: 0 }}
         whileInView={{ width: `${value}%` }}
-        viewport={{ once: true, amount: 0.6 }}
+        viewport={{ once: false, amount: 0.6 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay }}
       />
     </div>

@@ -3,7 +3,7 @@ import { TrendingUp, DollarSign, LayoutGrid, Lock, ArrowUpRight } from 'lucide-r
 import { SectionHeading, Accent } from './ui/SectionHeading'
 import { AreaChart } from './ui/AreaChart'
 import { CountUp } from './ui/CountUp'
-import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+import { fadeUp, stagger, viewportReveal } from '../lib/motion'
 import { cn } from '../lib/cn'
 
 /* ---- Mini Core Program card ---- */
@@ -26,7 +26,7 @@ function MiniCoreCard() {
           className="h-full rounded-full bg-accent"
           initial={{ width: 0 }}
           whileInView={{ width: '67%' }}
-          viewport={{ once: true, amount: 0.6 }}
+          viewport={{ once: false, amount: 0.6 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         />
       </div>
@@ -160,7 +160,7 @@ export function ProgramFoundation() {
           variants={stagger(0.1)}
           initial="hidden"
           whileInView="show"
-          viewport={viewportOnce}
+          viewport={viewportReveal}
           className="mt-14 grid gap-4 lg:grid-cols-2"
         >
           {/* Left column */}
@@ -220,7 +220,7 @@ export function ProgramFoundation() {
           variants={stagger(0.1)}
           initial="hidden"
           whileInView="show"
-          viewport={viewportOnce}
+          viewport={viewportReveal}
           className="mt-4 grid grid-cols-2 gap-y-8 rounded-xl border border-border bg-surface/50 p-8 lg:grid-cols-4"
         >
           {metrics.map((m) => (

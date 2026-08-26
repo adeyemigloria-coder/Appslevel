@@ -3,7 +3,7 @@ import { Linkedin, Instagram, Twitter } from 'lucide-react'
 import { Logo } from './Logo'
 import { Button } from './Button'
 import { Link } from '../lib/router'
-import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+import { fadeUp, stagger, viewportReveal } from '../lib/motion'
 import { cn } from '../lib/cn'
 
 const columns = [
@@ -62,7 +62,7 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
             variants={stagger(0.12)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="relative mx-auto max-w-2xl"
           >
             <motion.h2

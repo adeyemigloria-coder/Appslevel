@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Mail, Phone, Check } from 'lucide-react'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { FAQ } from '../components/FAQ'
-import { fadeUp, viewportOnce } from '../lib/motion'
+import { fadeUp, viewportReveal } from '../lib/motion'
 
 const options = [
   {
@@ -137,7 +137,7 @@ export function ContactPage() {
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="mt-14 rounded-[24px] bg-surface/60 p-5 sm:p-8 lg:p-10"
           >
             <div className="grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">

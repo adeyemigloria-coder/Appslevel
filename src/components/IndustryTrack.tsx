@@ -4,7 +4,7 @@ import { Gamepad2, Landmark, HeartPulse, ShoppingCart, Trophy, Smartphone } from
 import { SectionHeading } from './ui/SectionHeading'
 import { IndustryCard } from './IndustryCard'
 import type { Industry } from './IndustryCard'
-import { stagger, viewportOnce } from '../lib/motion'
+import { stagger, viewportReveal } from '../lib/motion'
 
 const industries: Industry[] = [
   {
@@ -101,7 +101,7 @@ export function IndustryTrack() {
               variants={stagger(0.08)}
               initial="hidden"
               whileInView="show"
-              viewport={viewportOnce}
+              viewport={viewportReveal}
               className="mt-14 grid justify-items-center gap-x-[15px] gap-y-5 sm:grid-cols-2 lg:grid-cols-3"
             >
               {industries.map((i) => (

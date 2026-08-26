@@ -27,11 +27,15 @@ export function CountUp({
   decimals = 0,
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.6 })
+  const inView = useInView(ref, { once: false, amount: 0.6 })
   const [display, setDisplay] = useState(0)
 
   useEffect(() => {
-    if (!inView) return
+    // Reset when out of view so re-entering the viewport counts up fresh.
+    if (!inView) {
+      setDisplay(0)
+      return
+    }
 
     if (prefersReducedMotion()) {
       setDisplay(value)

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
-import { fadeUp, viewportOnce } from '../../lib/motion'
+import { fadeUp, viewportReveal } from '../../lib/motion'
 import type { Variants } from 'framer-motion'
 
 interface RevealProps {
@@ -18,7 +18,7 @@ export function Reveal({ children, className, variants = fadeUp, delay = 0 }: Re
       variants={variants}
       initial="hidden"
       whileInView="show"
-      viewport={viewportOnce}
+      viewport={viewportReveal}
       transition={delay ? { delay } : undefined}
     >
       {children}

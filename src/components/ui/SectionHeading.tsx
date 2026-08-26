@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
-import { fadeUp, stagger, viewportOnce } from '../../lib/motion'
+import { fadeUp, stagger, viewportReveal } from '../../lib/motion'
 import { cn } from '../../lib/cn'
 import { Eyebrow } from './Eyebrow'
 
@@ -30,7 +30,7 @@ export function SectionHeading({
       variants={stagger(0.1)}
       initial="hidden"
       whileInView="show"
-      viewport={viewportOnce}
+      viewport={viewportReveal}
       className={cn(
         align === 'center' ? 'mx-auto flex flex-col items-center text-center' : 'text-left',
         align === 'center' && maxWidth,

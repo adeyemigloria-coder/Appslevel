@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { Lightbulb, Settings, Handshake, BarChart3, Rocket } from 'lucide-react'
 import { Accent } from '../components/ui/SectionHeading'
 import { Eyebrow } from '../components/ui/Eyebrow'
-import { fadeUp, stagger, viewportOnce } from '../lib/motion'
+import { fadeUp, stagger, viewportReveal } from '../lib/motion'
 
 // First three cards fill the top row; the fourth sits beside the team photo.
 const values = [
@@ -69,7 +69,7 @@ export function AboutPage() {
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-[1.55fr_1fr] lg:gap-5"
           >
             <div className="overflow-hidden rounded-2xl">
@@ -114,7 +114,7 @@ export function AboutPage() {
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground sm:text-[38px]"
           >
             We noticed a pattern that <Accent>needed fixing</Accent>
@@ -123,7 +123,7 @@ export function AboutPage() {
             variants={stagger(0.1)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="space-y-5 text-md leading-relaxed text-muted"
           >
             <motion.p variants={fadeUp}>
@@ -146,7 +146,7 @@ export function AboutPage() {
             variants={stagger(0.1)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="mx-auto flex max-w-2xl flex-col items-center text-center"
           >
             <motion.div variants={fadeUp} className="mb-5">
@@ -171,7 +171,7 @@ export function AboutPage() {
             variants={stagger(0.08)}
             initial="hidden"
             whileInView="show"
-            viewport={viewportOnce}
+            viewport={viewportReveal}
             className="mt-14 grid gap-5 lg:grid-cols-3"
           >
             {/* Row 1: three value cards */}
