@@ -9,6 +9,7 @@ import { GrowthPartnerPage } from './pages/GrowthPartnerPage'
 import { FaqsPage } from './pages/FaqsPage'
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
 import { TermsOfServicePage } from './pages/TermsOfServicePage'
+import { useLayoutEffect } from 'react'
 import { useLocation } from './lib/router'
 
 function Page({ path }: { path: string }) {
@@ -25,6 +26,13 @@ function Page({ path }: { path: string }) {
 
 export default function App() {
   const path = useLocation()
+
+  // On a page change, reset to the top before the browser paints so that
+  // scroll-reveal animations evaluate their viewport from the top of the new
+  // page and play as the user scrolls down. Hash links manage their own scroll.
+  useLayoutEffect(() => {
+    if (!window.location.hash) window.scrollTo(0, 0)
+  }, [path])
 
   return (
     <div className="min-h-screen bg-background">

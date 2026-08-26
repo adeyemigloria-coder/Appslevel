@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react'
 
+// Own scroll position ourselves: the browser must not restore an old scroll
+// offset on reload / back-forward, or scroll-reveal animations evaluate their
+// viewport while mid-page and fire before the user scrolls to them.
+if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
+  history.scrollRestoration = 'manual'
+}
+
 /** Current pathname, kept in sync with browser history. */
 export function useLocation() {
   const [path, setPath] = useState(() => window.location.pathname)
@@ -30,7 +37,10 @@ export function navigate(to: string) {
     window.history.pushState({}, '', url)
     window.dispatchEvent(new PopStateEvent('popstate'))
   }
-  scrollToHash(url.hash)
+  // Hash targets scroll here; a plain page change is scrolled to top by App
+  // once the new page has mounted (see App's useLayoutEffect), so reveal
+  // animations evaluate from the top of the fresh page.
+  if (url.hash) scrollToHash(url.hash)
 }
 
 /** True for in-app destinations ("/contact", "/#programs") we should route internally. */
