@@ -269,7 +269,7 @@ export function PlatformPage() {
               <motion.div
                 key={p.title}
                 variants={fadeUp}
-                className="h-[300px] w-[374.66px] max-w-full rounded-2xl border border-[#EEEEEE] bg-white p-8"
+                className="h-[300px] w-[374.66px] max-w-full rounded-2xl border border-[#EEEEEE] bg-gradient-to-b from-white to-[#FBFBFC] p-8"
               >
                 <p.icon className="icon-line-flow h-[68px] w-[68px] text-accent" strokeWidth={1.5} />
                 <h3 className="mt-[78px] text-lg font-semibold tracking-tight text-foreground">
