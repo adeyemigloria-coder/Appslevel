@@ -71,14 +71,16 @@ export function Hero() {
             className="rounded-xl bg-white p-4"
             style={{ boxShadow: heroShadow }}
           >
-            <img
-              src="/assets/hero-dashboard.jpg"
-              alt="AppsLevel learning roadmap: Two Stages, One Journey — Core Program modules, module timeline, and why the Core Program"
-              width={2400}
-              height={1583}
+            <video
+              src="/assets/introduction.mp4"
+              poster="/assets/hero-dashboard.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="AppsLevel introduction: an overview of the Core Program learning journey"
               className="w-full rounded-xl"
-              loading="eager"
-              decoding="async"
             />
           </div>
         </motion.div>
