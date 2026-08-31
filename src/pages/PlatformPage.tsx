@@ -151,7 +151,7 @@ export function PlatformPage() {
                 strategies for game studios.
               </motion.p>
               <motion.div variants={fadeUp} className="mt-9">
-                <Button href={learningRoutes.pilotAccess} size="lg">
+                <Button href={learningRoutes.pilotAccess} size="lg" newTab>
                   Request Pilot Access
                 </Button>
               </motion.div>
