@@ -4,6 +4,7 @@ import { Check, Gauge, Coins, AlertTriangle, Zap, RefreshCw, Bug } from 'lucide-
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { Button } from '../components/Button'
 import { FAQ } from '../components/FAQ'
+import { learningRoutes } from '../lib/links'
 import { fadeUp, stagger, viewportReveal } from '../lib/motion'
 import { cn } from '../lib/cn'
 
@@ -150,7 +151,7 @@ export function PlatformPage() {
                 strategies for game studios.
               </motion.p>
               <motion.div variants={fadeUp} className="mt-9">
-                <Button href="/learning#programs" size="lg">
+                <Button href={learningRoutes.pilotAccess} size="lg">
                   Request Pilot Access
                 </Button>
               </motion.div>

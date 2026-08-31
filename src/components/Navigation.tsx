@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { Button } from './Button'
 import { Logo } from './Logo'
 import { Link } from '../lib/router'
+import { learningRoutes } from '../lib/links'
 import { cn } from '../lib/cn'
 
 const links = [
@@ -68,7 +69,7 @@ export function Navigation() {
                 </li>
               ))}
             </ul>
-            <Button href="/learning#programs" size="md">
+            <Button href={learningRoutes.signUp} size="md">
               Get Started
             </Button>
           </div>
@@ -107,7 +108,7 @@ export function Navigation() {
                   ))}
                 </ul>
                 <div className="pt-4">
-                  <Button href="/learning#programs" size="lg" fullWidthMobile onClick={() => setOpen(false)}>
+                  <Button href={learningRoutes.signUp} size="lg" fullWidthMobile onClick={() => setOpen(false)}>
                     Get Started
                   </Button>
                 </div>
