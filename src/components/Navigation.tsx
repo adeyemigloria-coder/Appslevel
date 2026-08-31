@@ -69,7 +69,7 @@ export function Navigation() {
                 </li>
               ))}
             </ul>
-            <Button href={learningRoutes.signUp} size="md">
+            <Button href={learningRoutes.signUp} size="md" newTab>
               Get Started
             </Button>
           </div>
@@ -108,7 +108,7 @@ export function Navigation() {
                   ))}
                 </ul>
                 <div className="pt-4">
-                  <Button href={learningRoutes.signUp} size="lg" fullWidthMobile onClick={() => setOpen(false)}>
+                  <Button href={learningRoutes.signUp} size="lg" fullWidthMobile newTab onClick={() => setOpen(false)}>
                     Get Started
                   </Button>
                 </div>
