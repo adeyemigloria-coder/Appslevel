@@ -3,6 +3,7 @@ import { Linkedin, Instagram, Twitter } from 'lucide-react'
 import { Logo } from './Logo'
 import { Button } from './Button'
 import { Link } from '../lib/router'
+import { socialLinks } from '../lib/links'
 import { fadeUp, stagger, viewportReveal } from '../lib/motion'
 import { cn } from '../lib/cn'
 
@@ -26,9 +27,9 @@ const columns = [
 ]
 
 const socials = [
-  { icon: Linkedin, label: 'LinkedIn' },
-  { icon: Instagram, label: 'Instagram' },
-  { icon: Twitter, label: 'X' },
+  { icon: Linkedin, label: 'LinkedIn', href: socialLinks.linkedin },
+  { icon: Instagram, label: 'Instagram', href: socialLinks.instagram },
+  { icon: Twitter, label: 'X', href: socialLinks.twitter },
 ]
 
 // Blue CTA + footer content share this width — inset further than the grey background.
@@ -120,8 +121,10 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
                 {socials.map((s) => (
                   <a
                     key={s.label}
-                    href="#"
-                    aria-label={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`AppsLevel on ${s.label}`}
                     className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-white transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <s.icon className="h-4 w-4" />

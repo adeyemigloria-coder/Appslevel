@@ -4,6 +4,7 @@ import { SectionHeading } from './ui/SectionHeading'
 import { Button } from './Button'
 import { RadialGauge } from './ui/RadialGauge'
 import { Reveal } from './ui/Reveal'
+import { learningRoutes } from '../lib/links'
 import { fadeUp } from '../lib/motion'
 
 const outcomes = [
@@ -61,7 +62,7 @@ export function CoreProgram() {
             </motion.ul>
 
             <div className="mt-8">
-              <Button href="#how-it-works" size="lg" fullWidthMobile>
+              <Button href={learningRoutes.signUp} size="lg" fullWidthMobile>
                 Explore Starter Lessons
               </Button>
             </div>

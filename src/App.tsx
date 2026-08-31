@@ -1,31 +1,46 @@
+import { lazy, Suspense, useLayoutEffect } from 'react'
+import type { ComponentType } from 'react'
 import { Navigation } from './components/Navigation'
 import { Footer } from './components/Footer'
-import { HomePage } from './pages/HomePage'
-import { LearningPage } from './pages/LearningPage'
-import { ContactPage } from './pages/ContactPage'
-import { AboutPage } from './pages/AboutPage'
-import { PlatformPage } from './pages/PlatformPage'
-import { GrowthPartnerPage } from './pages/GrowthPartnerPage'
-import { FaqsPage } from './pages/FaqsPage'
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
-import { TermsOfServicePage } from './pages/TermsOfServicePage'
-import { useLayoutEffect } from 'react'
+import { Seo } from './components/Seo'
 import { useLocation } from './lib/router'
 
-function Page({ path }: { path: string }) {
-  if (path === '/learning') return <LearningPage />
-  if (path === '/contact') return <ContactPage />
-  if (path === '/about') return <AboutPage />
-  if (path === '/platform') return <PlatformPage />
-  if (path === '/growth-partner') return <GrowthPartnerPage />
-  if (path === '/faqs') return <FaqsPage />
-  if (path === '/privacy-policy') return <PrivacyPolicyPage />
-  if (path === '/terms-of-service') return <TermsOfServicePage />
-  return <HomePage />
+// Route components are code-split so each page ships as its own chunk and the
+// initial bundle stays small. Named exports are adapted to lazy's default shape.
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })))
+const LearningPage = lazy(() => import('./pages/LearningPage').then((m) => ({ default: m.LearningPage })))
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })))
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
+const PlatformPage = lazy(() => import('./pages/PlatformPage').then((m) => ({ default: m.PlatformPage })))
+const GrowthPartnerPage = lazy(() =>
+  import('./pages/GrowthPartnerPage').then((m) => ({ default: m.GrowthPartnerPage })),
+)
+const FaqsPage = lazy(() => import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage })))
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })),
+)
+const TermsOfServicePage = lazy(() =>
+  import('./pages/TermsOfServicePage').then((m) => ({ default: m.TermsOfServicePage })),
+)
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })))
+
+const ROUTES: Record<string, ComponentType> = {
+  '/': HomePage,
+  '/learning': LearningPage,
+  '/contact': ContactPage,
+  '/about': AboutPage,
+  '/platform': PlatformPage,
+  '/growth-partner': GrowthPartnerPage,
+  '/faqs': FaqsPage,
+  '/privacy-policy': PrivacyPolicyPage,
+  '/terms-of-service': TermsOfServicePage,
 }
 
 export default function App() {
   const path = useLocation()
+  const Matched = ROUTES[path]
+  const notFound = !Matched
+  const Page = Matched ?? NotFoundPage
 
   // On a page change, reset to the top before the browser paints so that
   // scroll-reveal animations evaluate their viewport from the top of the new
@@ -36,9 +51,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo path={path} notFound={notFound} />
       <Navigation />
-      <Page path={path} />
-      <Footer showCta={path !== '/'} />
+      <Suspense fallback={null}>
+        <Page />
+      </Suspense>
+      <Footer showCta={!notFound && path !== '/'} />
     </div>
   )
 }

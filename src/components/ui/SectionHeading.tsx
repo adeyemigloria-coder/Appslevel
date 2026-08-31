@@ -13,6 +13,8 @@ interface SectionHeadingProps {
   onDark?: boolean
   className?: string
   maxWidth?: string
+  /** Heading level to render. Defaults to h2; use h1 for a page's main title. */
+  as?: 'h1' | 'h2'
 }
 
 export function SectionHeading({
@@ -24,7 +26,9 @@ export function SectionHeading({
   onDark = false,
   className,
   maxWidth = 'max-w-2xl',
+  as = 'h2',
 }: SectionHeadingProps) {
+  const Heading = as === 'h1' ? motion.h1 : motion.h2
   return (
     <motion.div
       variants={stagger(0.1)}
@@ -44,7 +48,7 @@ export function SectionHeading({
           </Eyebrow>
         </motion.div>
       )}
-      <motion.h2
+      <Heading
         variants={fadeUp}
         className={cn(
           'text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-[42px]',
@@ -52,7 +56,7 @@ export function SectionHeading({
         )}
       >
         {title}
-      </motion.h2>
+      </Heading>
       {description && (
         <motion.p
           variants={fadeUp}

@@ -5,6 +5,7 @@ import { SectionHeading, Accent } from '../components/ui/SectionHeading'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { Button } from '../components/Button'
 import { FAQ } from '../components/FAQ'
+import { learningRoutes } from '../lib/links'
 import { stagger, viewportReveal } from '../lib/motion'
 
 // Platform-style scroll-in: springs up from 150px with the given physics.
@@ -110,7 +111,7 @@ export function GrowthPartnerPage() {
                 referrals.
               </motion.p>
               <motion.div variants={springUp} className="mt-9">
-                <Button href="/contact" size="lg">
+                <Button href={learningRoutes.growthPartner} size="lg">
                   Register to Become a Partner
                 </Button>
               </motion.div>

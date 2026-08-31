@@ -127,6 +127,7 @@ export function ContactPage() {
       <section className="pt-32 sm:pt-40 lg:pt-44">
         <div className="container-page">
           <SectionHeading
+            as="h1"
             title="Get in touch with us"
             description="We’re here to help with any questions or support you need. Reach out to our team and we’ll get back to you as soon as possible."
           />

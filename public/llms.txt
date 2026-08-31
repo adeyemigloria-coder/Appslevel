@@ -1,0 +1,23 @@
+# AppsLevel
+
+> AppsLevel is an analytics and AI platform that helps game studios understand and retain players, and a guided learning program that teaches anyone to think, measure, and make decisions with data.
+
+AppsLevel has two sides that share one mission — helping people make better decisions with data:
+
+- The Platform gives game studios curated analytics packs, churn and anomaly detection, engagement and monetisation insight, and recommendations built for their genre.
+- The Learning program teaches analytical thinking through realistic data, real business scenarios, AI coaching, and hands-on Decision Room challenges.
+
+## Pages
+
+- [Home](https://appslevel.vercel.app/): Overview for both game builders and data learners.
+- [Platform](https://appslevel.vercel.app/platform): Player analytics platform for game studios.
+- [Learning](https://appslevel.vercel.app/learning): Guided program to learn data analytics and decision-making.
+- [Growth Partner](https://appslevel.vercel.app/growth-partner): Earn 20% recurring commission by referring subscribers.
+- [About](https://appslevel.vercel.app/about): The company mission, vision, and values.
+- [Contact](https://appslevel.vercel.app/contact): Reach the team for enterprise learning, demos, partnerships, or support.
+- [FAQs](https://appslevel.vercel.app/faqs): Common questions about the platform, learning, and growth partner program.
+
+## Legal
+
+- [Privacy Policy](https://appslevel.vercel.app/privacy-policy)
+- [Terms of Service](https://appslevel.vercel.app/terms-of-service)
