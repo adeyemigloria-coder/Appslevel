@@ -134,10 +134,10 @@ function EarningsCard() {
 
 /* ---- Metrics ---- */
 const metrics = [
-  { value: 15, suffix: '+', label: 'Realistic datasets' },
-  { value: 6, label: 'Modules' },
-  { value: 160, suffix: '+', label: 'Practice questions' },
-  { value: 10, suffix: '+', label: 'Decision Room challenges' },
+  { value: 6, label: 'Modules in Decision Making with Data' },
+  { value: 3, label: 'Analyst tracks to specialize in' },
+  { value: 12, suffix: 'k+', label: 'Learners building analytics careers' },
+  { value: 100, suffix: '%', label: 'Skills you can verify and showcase' },
 ]
 
 export function ProgramFoundation() {
@@ -232,10 +232,6 @@ export function ProgramFoundation() {
             </motion.div>
           ))}
         </motion.div>
-
-        <p className="mt-4 text-center text-sm text-muted">
-          No prior coding experience required
-        </p>
       </div>
     </section>
   )
