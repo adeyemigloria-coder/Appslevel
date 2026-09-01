@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { Button } from './Button'
@@ -14,19 +14,10 @@ const links = [
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
-  const lastY = useRef(0)
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 8)
-      // Hide when scrolling down past the nav; reveal when scrolling up or near the top.
-      const goingDown = y > lastY.current
-      setHidden(y > 80 && goingDown)
-      lastY.current = y
-    }
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -40,11 +31,7 @@ export function Navigation() {
   }, [open])
 
   return (
-    <motion.header
-      className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4"
-      animate={{ y: hidden && !open ? '-120%' : '0%' }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-    >
+    <motion.header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
       <div className="container-page">
         <nav
           className={cn(
