@@ -57,7 +57,7 @@ export function DecisionRoom() {
         />
 
         <div className="mt-12 lg:mt-16 lg:grid lg:grid-cols-2 lg:gap-16">
-          {/* Text steps — scroll through these; each also carries its image on mobile. */}
+          {/* Text steps — scroll through these; each also carries its mockup on mobile. */}
           <div>
             {steps.map((s, i) => (
               <div
@@ -66,23 +66,22 @@ export function DecisionRoom() {
                   stepRefs.current[i] = el
                 }}
                 data-index={i}
-                className="flex flex-col justify-center border-b border-border py-12 last:border-0 lg:min-h-[80vh] lg:border-0 lg:py-0"
+                className="flex flex-col justify-center border-b border-border py-12 last:border-0 lg:h-[837px] lg:max-w-[457px] lg:border-0 lg:px-0 lg:pb-[296.1px] lg:pt-[296.09px]"
               >
-                {/* Mobile: image stacked on top of the text. */}
+                {/* Mobile: framed mockup stacked on top of the text. */}
                 <div className="mb-6 lg:hidden">
-                  <img
-                    src={s.img}
-                    alt={s.alt}
-                    width={1320}
-                    height={810}
-                    className="h-auto w-full max-w-[480px] rounded-2xl"
-                  />
+                  <div className="rounded-2xl border border-[#EEEEEE] bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] p-6 sm:p-8">
+                    <img
+                      src={s.img}
+                      alt={s.alt}
+                      width={1320}
+                      height={810}
+                      className="h-auto w-full rounded-xl"
+                    />
+                  </div>
                 </div>
 
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent">
-                  {i + 1}
-                </span>
-                <h3 className="mt-5 text-[24px] font-semibold leading-tight tracking-tight text-foreground sm:text-[28px]">
+                <h3 className="text-[24px] font-semibold leading-tight tracking-tight text-foreground sm:text-[28px]">
                   {s.title}
                 </h3>
                 <p className="mt-3 max-w-md text-md leading-relaxed text-muted">{s.description}</p>
@@ -90,24 +89,26 @@ export function DecisionRoom() {
             ))}
           </div>
 
-          {/* Sticky image that crossfades as the matching step scrolls into view (desktop). */}
+          {/* Sticky, gradient-framed mockup that crossfades as its step scrolls into view (desktop). */}
           <div className="hidden lg:block">
             <div className="sticky top-28 flex h-[80vh] items-center">
-              <div className="relative mx-auto aspect-[1320/810] w-full max-w-[520px]">
-                {steps.map((s, i) => (
-                  <img
-                    key={s.img}
-                    src={s.img}
-                    alt={s.alt}
-                    width={1320}
-                    height={810}
-                    className={cn(
-                      'absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-out',
-                      active === i ? 'opacity-100' : 'opacity-0',
-                    )}
-                    aria-hidden={active !== i}
-                  />
-                ))}
+              <div className="w-full rounded-[24px] border border-[#EEEEEE] bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] px-[108px] py-[148px]">
+                <div className="relative aspect-[1320/810] w-full">
+                  {steps.map((s, i) => (
+                    <img
+                      key={s.img}
+                      src={s.img}
+                      alt={s.alt}
+                      width={1320}
+                      height={810}
+                      className={cn(
+                        'absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-out',
+                        active === i ? 'opacity-100' : 'opacity-0',
+                      )}
+                      aria-hidden={active !== i}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
