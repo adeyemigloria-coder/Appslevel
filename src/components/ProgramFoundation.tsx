@@ -134,10 +134,10 @@ function EarningsCard() {
 
 /* ---- Metrics ---- */
 const metrics = [
+  { value: 15, suffix: '+', label: 'Practical Real-World Data Sets' },
   { value: 6, label: 'Modules in Decision Making with Data' },
-  { value: 3, label: 'Analyst tracks to specialize in' },
-  { value: 12, suffix: 'k+', label: 'Learners building analytics careers' },
-  { value: 100, suffix: '%', label: 'Skills you can verify and showcase' },
+  { value: 160, suffix: '+', label: 'Practise questions to real-world scenarios' },
+  { value: 10, suffix: '+', label: 'Interactive Decision Room Challenges' },
 ]
 
 export function ProgramFoundation() {
