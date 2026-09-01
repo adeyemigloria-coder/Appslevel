@@ -26,7 +26,7 @@ function MiniCoreCard() {
           className="h-full rounded-full bg-accent"
           initial={{ width: 0 }}
           whileInView={{ width: '67%' }}
-          viewport={{ once: false, amount: 0.6 }}
+          viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         />
       </div>

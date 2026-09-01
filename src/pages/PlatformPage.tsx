@@ -227,7 +227,7 @@ export function PlatformPage() {
                 <motion.div
                   initial={{ opacity: 0, y: 150, scale: 1 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 70, mass: 1, delay: 0.15 }}
                   className="w-full shrink-0 lg:w-auto"
                 >

@@ -45,7 +45,7 @@ export function CoreProgram() {
             <motion.ul
               initial="hidden"
               whileInView="show"
-              viewport={{ once: false, amount: 0.3 }}
+              viewport={{ once: true, amount: 0.3 }}
               variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }}
               className="mt-8"
             >

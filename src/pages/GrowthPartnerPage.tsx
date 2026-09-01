@@ -136,7 +136,7 @@ export function GrowthPartnerPage() {
             <motion.div
               initial={{ opacity: 0, y: 150 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ type: 'spring', stiffness: 320, damping: 70, mass: 1, delay: 0.15 }}
               className="relative mx-auto w-full max-w-md lg:mr-0"
             >

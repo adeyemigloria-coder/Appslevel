@@ -61,7 +61,7 @@ export function AreaChart({ data, ghost, height = 120, id = 'area' }: AreaChartP
         vectorEffect="non-scaling-stroke"
         initial={{ pathLength: 0 }}
         whileInView={{ pathLength: 1 }}
-        viewport={{ once: false, amount: 0.6 }}
+        viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 1.4, ease: easeOut }}
       />
     </svg>
