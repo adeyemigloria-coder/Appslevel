@@ -66,11 +66,11 @@ export function DecisionRoom() {
                   stepRefs.current[i] = el
                 }}
                 data-index={i}
-                className="flex flex-col justify-center border-b border-border py-12 last:border-0 lg:min-h-[837px] lg:max-w-[457px] lg:border-0 lg:px-0 lg:pb-[296.1px] lg:pt-[296.09px]"
+                className="flex flex-col justify-center py-12 lg:min-h-[837px] lg:max-w-[457px] lg:px-0 lg:pb-[296.1px] lg:pt-[296.09px]"
               >
-                {/* Mobile/tablet: smaller mockup stacked on top of the text, no stroke. */}
+                {/* Mobile/tablet: framed mockup stacked on top of the text; scales responsively. */}
                 <div className="mb-6 lg:hidden">
-                  <div className="mx-auto max-w-[320px] rounded-2xl bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] p-5 sm:max-w-[440px] sm:p-6">
+                  <div className="mx-auto w-full max-w-[500px] rounded-2xl border border-[#EEEEEE] bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] p-6 sm:p-8">
                     <img
                       src={s.img}
                       alt={s.alt}
