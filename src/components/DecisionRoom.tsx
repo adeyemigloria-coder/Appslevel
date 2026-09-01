@@ -6,23 +6,23 @@ const steps = [
   {
     img: '/assets/decision-room-1.png',
     alt: 'Decision Room: a short-response prompt framing the problem before analysis',
-    title: 'Frame the problem before reaching for a tool',
+    title: 'Understand the challenge',
     description:
-      "Define what's happening and the outcome that needs to improve, then turn it into questions data can actually answer.",
+      'Start by defining the business problem and understanding the context behind it before jumping into analysis or solutions.',
   },
   {
     img: '/assets/decision-room-2.png',
     alt: 'Decision Room: a SQL dashboard comparing retention against a baseline',
-    title: 'Query the data to uncover what is happening',
+    title: 'Analyze the evidence',
     description:
-      'Use the relevant metrics and attributes to surface the patterns behind the numbers.',
+      'Explore the data using SQL, tables, and visualizations to uncover meaningful patterns and understand what is really happening.',
   },
   {
     img: '/assets/decision-room-3.png',
     alt: 'Decision Room: recommended next steps with supporting evidence',
-    title: 'Recommend clear next steps and evidence',
+    title: 'Present your decision',
     description:
-      'Bring the evidence together, explain your reasoning, and turn your findings into a recommendation the business can act on.',
+      'Bring the evidence together, explain your reasoning, and turn your findings into a clear recommendation the business can act on.',
   },
 ]
 
@@ -81,10 +81,12 @@ export function DecisionRoom() {
                   </div>
                 </div>
 
-                <h3 className="text-[24px] font-semibold leading-tight tracking-tight text-foreground sm:text-[28px]">
+                <h3 className="text-[32px] font-semibold leading-tight tracking-tight text-foreground">
                   {s.title}
                 </h3>
-                <p className="mt-3 max-w-md text-md leading-relaxed text-muted">{s.description}</p>
+                <p className="mt-3 max-w-md text-[14px] font-normal leading-relaxed text-muted">
+                  {s.description}
+                </p>
               </div>
             ))}
           </div>
