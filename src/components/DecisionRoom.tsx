@@ -70,7 +70,7 @@ export function DecisionRoom() {
               >
                 {/* Mobile/tablet: framed mockup stacked on top of the text; scales responsively. */}
                 <div className="mb-6 lg:hidden">
-                  <div className="mx-auto w-full max-w-[500px] rounded-2xl border border-[#EEEEEE] bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] p-6 sm:p-8">
+                  <div className="mx-auto w-full max-w-[500px] rounded-2xl border border-[#EEEEEE] bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] p-6 sm:max-w-none sm:p-8">
                     <img
                       src={s.img}
                       alt={s.alt}
