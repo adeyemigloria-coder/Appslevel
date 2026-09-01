@@ -73,7 +73,7 @@ export function Hero() {
           >
             <video
               src="/assets/introduction.mp4"
-              poster="/assets/hero-dashboard.jpg"
+              poster="/assets/hero-video-poster.jpg"
               autoPlay
               muted
               loop
