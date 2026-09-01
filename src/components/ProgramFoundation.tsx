@@ -135,7 +135,7 @@ function EarningsCard() {
 /* ---- Metrics ---- */
 const metrics = [
   { value: 6, label: 'Modules in Decision Making with Data' },
-  { value: 2, label: 'Analyst tracks to specialize in' },
+  { value: 3, label: 'Analyst tracks to specialize in' },
   { value: 12, suffix: 'k+', label: 'Learners building analytics careers' },
   { value: 100, suffix: '%', label: 'Skills you can verify and showcase' },
 ]
@@ -149,7 +149,7 @@ export function ProgramFoundation() {
           title={
             <>
               Build the <Accent>Foundation</Accent>.
-              <br /> Launch Your <Accent>Analytics Career</Accent>
+              <br /> Learn to Think Like an <Accent>Analyst</Accent>
             </>
           }
           description="Complete the Core Program to unlock analyst specializations, access real-world opportunities, and build experience you can showcase on your resume."
