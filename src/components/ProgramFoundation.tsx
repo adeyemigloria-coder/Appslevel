@@ -134,7 +134,17 @@ function EarningsCard() {
 
 /* ---- Metrics ---- */
 const metrics = [
-  { value: 15, suffix: '+', label: 'Practical Real-World Data Sets' },
+  {
+    value: 15,
+    suffix: '+',
+    label: (
+      <>
+        Practical Real-World
+        <br />
+        Data Sets
+      </>
+    ),
+  },
   { value: 6, label: 'Modules in Decision Making with Data' },
   { value: 160, suffix: '+', label: 'Practise questions to real-world scenarios' },
   { value: 10, suffix: '+', label: 'Interactive Decision Room Challenges' },
@@ -223,8 +233,8 @@ export function ProgramFoundation() {
           viewport={viewportReveal}
           className="mt-4 grid grid-cols-2 gap-y-8 rounded-xl border border-border bg-surface/50 p-8 lg:grid-cols-4"
         >
-          {metrics.map((m) => (
-            <motion.div key={m.label} variants={fadeUp} className="lg:border-r lg:border-border lg:last:border-0 lg:pl-8 lg:pr-8 lg:first:pl-0">
+          {metrics.map((m, i) => (
+            <motion.div key={i} variants={fadeUp} className="lg:border-r lg:border-border lg:last:border-0 lg:pl-8 lg:pr-8 lg:first:pl-0">
               <p className="text-[40px] font-medium tracking-tight text-foreground">
                 <CountUp value={m.value} suffix={m.suffix} />
               </p>
