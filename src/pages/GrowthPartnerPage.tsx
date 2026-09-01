@@ -111,7 +111,7 @@ export function GrowthPartnerPage() {
                 referrals.
               </motion.p>
               <motion.div variants={springUp} className="mt-9">
-                <Button href={learningRoutes.growthPartner} size="lg">
+                <Button href={learningRoutes.growthPartner} size="lg" newTab>
                   Register to Become a Partner
                 </Button>
               </motion.div>

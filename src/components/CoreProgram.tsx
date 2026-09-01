@@ -62,7 +62,7 @@ export function CoreProgram() {
             </motion.ul>
 
             <div className="mt-8">
-              <Button href={learningRoutes.signUp} size="lg" fullWidthMobile>
+              <Button href={learningRoutes.signUp} size="lg" fullWidthMobile newTab>
                 Explore Starter Lessons
               </Button>
             </div>

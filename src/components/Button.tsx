@@ -14,6 +14,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string
   withArrow?: boolean
   fullWidthMobile?: boolean
+  /** Open the href in a new tab (for external destinations). */
+  newTab?: boolean
   children: ReactNode
 }
 
@@ -47,6 +49,7 @@ export const Button = forwardRef<HTMLButtonElement & HTMLAnchorElement, ButtonPr
       href,
       withArrow = false,
       fullWidthMobile = false,
+      newTab = false,
       className,
       children,
       ...props
@@ -95,13 +98,23 @@ export const Button = forwardRef<HTMLButtonElement & HTMLAnchorElement, ButtonPr
 
     if (href) {
       // Route internal destinations ("/contact", "/#programs") client-side.
+      // New-tab links keep the browser's default behaviour.
       const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
-        if (!isInternal(href) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+        if (newTab || !isInternal(href) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)
+          return
         e.preventDefault()
         navigate(href)
       }
+      const externalProps = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {}
       return (
-        <a ref={ref} href={href} className={classes} onClick={onClick} {...hoverHandlers}>
+        <a
+          ref={ref}
+          href={href}
+          className={classes}
+          onClick={onClick}
+          {...externalProps}
+          {...hoverHandlers}
+        >
           {content}
         </a>
       )

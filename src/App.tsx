@@ -53,7 +53,9 @@ export default function App() {
     <div className="min-h-screen bg-background">
       <Seo path={path} notFound={notFound} />
       <Navigation />
-      <Suspense fallback={null}>
+      {/* Reserve the page's space while its lazy chunk loads so the footer
+          never flashes into view above the hero during navigation. */}
+      <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
         <Page />
       </Suspense>
       <Footer showCta={!notFound && path !== '/'} />
