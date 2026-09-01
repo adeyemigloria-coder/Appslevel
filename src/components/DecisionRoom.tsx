@@ -68,9 +68,9 @@ export function DecisionRoom() {
                 data-index={i}
                 className="flex flex-col justify-center border-b border-border py-12 last:border-0 lg:min-h-[837px] lg:max-w-[457px] lg:border-0 lg:px-0 lg:pb-[296.1px] lg:pt-[296.09px]"
               >
-                {/* Mobile: framed mockup stacked on top of the text. */}
+                {/* Mobile/tablet: smaller mockup stacked on top of the text, no stroke. */}
                 <div className="mb-6 lg:hidden">
-                  <div className="rounded-2xl border border-[#EEEEEE] bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] p-6 sm:p-8">
+                  <div className="mx-auto max-w-[320px] rounded-2xl bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] p-5 sm:max-w-[440px] sm:p-6">
                     <img
                       src={s.img}
                       alt={s.alt}
@@ -84,7 +84,7 @@ export function DecisionRoom() {
                 <h3 className="text-[32px] font-semibold leading-tight tracking-tight text-foreground">
                   {s.title}
                 </h3>
-                <p className="mt-3 max-w-md text-[16px] font-normal leading-relaxed text-muted">
+                <p className="mt-3 text-[16px] font-normal leading-relaxed text-muted lg:max-w-md">
                   {s.description}
                 </p>
               </div>
