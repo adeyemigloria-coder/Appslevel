@@ -6,23 +6,23 @@ const steps = [
   {
     img: '/assets/decision-room-1.png',
     alt: 'Decision Room: a short-response prompt framing the problem before analysis',
-    title: 'Understand the Challenge',
+    title: 'Understand the challenge',
     description:
-      'Step into a realistic business scenario and understand the problem before jumping into the data. Explore the company context, identify the key business question, understand who is affected, and determine what you need to uncover to make an informed decision.',
+      'Begin by understanding the business problem, the people it affects, and the journey behind it. This helps you identify the right questions to ask before looking at the data.',
   },
   {
     img: '/assets/decision-room-2.png',
     alt: 'Decision Room: a SQL dashboard comparing retention against a baseline',
-    title: 'Analyze the Evidence',
+    title: 'Analyze the evidence',
     description:
-      'Work with realistic datasets to investigate what is actually happening. Use SQL, tables, charts, and other analytical tools to explore the evidence, identify meaningful patterns, test your thinking, and separate useful insights from noise.',
+      'Use SQL, tables, and visualizations to investigate the evidence and uncover patterns that explain what is happening. Learn to separate meaningful signals from surface-level observations.',
   },
   {
     img: '/assets/decision-room-3.png',
     alt: 'Decision Room: recommended next steps with supporting evidence',
-    title: 'Present Your Decision',
+    title: 'Present your decision',
     description:
-      'Bring your analysis together and turn your findings into a clear business recommendation. Explain the patterns you discovered, connect the evidence back to the original problem, justify your reasoning, and recommend what the organization should do next.',
+      'Bring your findings together into a clear story that connects the evidence to the business problem. Explain what you recommend, why it matters, and how the impact should be measured.',
   },
 ]
 
@@ -84,7 +84,7 @@ export function DecisionRoom() {
                 <h3 className="text-[32px] font-semibold leading-tight tracking-tight text-foreground">
                   {s.title}
                 </h3>
-                <p className="mt-3 max-w-md text-[14px] font-normal leading-relaxed text-muted">
+                <p className="mt-3 max-w-md text-[16px] font-normal leading-relaxed text-muted">
                   {s.description}
                 </p>
               </div>
