@@ -67,12 +67,12 @@ export function HomePage() {
             </motion.p>
           </motion.div>
 
-          {/* Audience-split cards */}
+          {/* Audience-split cards — stacked full-width horizontal rectangles */}
           <motion.div
             variants={stagger(0.12, 0.15)}
             initial="hidden"
             animate="show"
-            className="mx-auto mt-14 flex max-w-[720px] flex-wrap justify-center gap-4 sm:mt-16"
+            className="mx-auto mt-14 flex max-w-[720px] flex-col gap-4 sm:mt-16"
           >
             {paths.map((p) => {
               const accent = p.tone === 'accent'
@@ -81,41 +81,43 @@ export function HomePage() {
                   key={p.title}
                   variants={fadeUp}
                   className={cn(
-                    'flex w-[348px] max-w-full flex-col rounded-[12px] p-7',
+                    'flex w-full flex-col gap-6 rounded-[12px] p-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8',
                     accent
                       ? 'bg-[#1E54CD] shadow-[0_24px_50px_-16px_rgba(30,84,205,0.5)]'
                       : 'border border-border bg-white shadow-[0_24px_50px_-28px_rgba(11,12,43,0.18)]',
                   )}
                 >
-                  <span
-                    className={cn(
-                      'inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]',
-                      accent ? 'bg-white/15 text-white/90' : 'bg-accent-soft text-accent',
-                    )}
-                  >
-                    {p.label}
-                  </span>
-                  <h2
-                    className={cn(
-                      'mt-5 text-[22px] font-semibold leading-tight tracking-tight',
-                      accent ? 'text-white' : 'text-foreground',
-                    )}
-                  >
-                    {p.title}
-                  </h2>
-                  <p
-                    className={cn(
-                      'mt-3 text-sm leading-relaxed',
-                      accent ? 'text-white/75' : 'text-muted',
-                    )}
-                  >
-                    {p.description}
-                  </p>
+                  <div className="min-w-0 sm:flex-1">
+                    <span
+                      className={cn(
+                        'inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]',
+                        accent ? 'bg-white/15 text-white/90' : 'bg-accent-soft text-accent',
+                      )}
+                    >
+                      {p.label}
+                    </span>
+                    <h2
+                      className={cn(
+                        'mt-5 text-[22px] font-semibold leading-tight tracking-tight',
+                        accent ? 'text-white' : 'text-foreground',
+                      )}
+                    >
+                      {p.title}
+                    </h2>
+                    <p
+                      className={cn(
+                        'mt-3 text-sm leading-relaxed',
+                        accent ? 'text-white/75' : 'text-muted',
+                      )}
+                    >
+                      {p.description}
+                    </p>
+                  </div>
                   <Button
                     href={p.href}
                     variant={accent ? 'glass' : 'primary'}
                     size="lg"
-                    className="mt-8 w-full"
+                    className="w-full shrink-0 sm:w-auto"
                   >
                     {p.cta}
                   </Button>
