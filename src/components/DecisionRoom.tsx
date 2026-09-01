@@ -73,9 +73,9 @@ export function DecisionRoom() {
                   <img
                     src={s.img}
                     alt={s.alt}
-                    width={358}
-                    height={280}
-                    className="h-auto w-full max-w-[440px] rounded-2xl"
+                    width={1320}
+                    height={810}
+                    className="h-auto w-full max-w-[480px] rounded-2xl"
                   />
                 </div>
 
@@ -93,14 +93,14 @@ export function DecisionRoom() {
           {/* Sticky image that crossfades as the matching step scrolls into view (desktop). */}
           <div className="hidden lg:block">
             <div className="sticky top-28 flex h-[80vh] items-center">
-              <div className="relative mx-auto aspect-[358/280] w-full max-w-[460px]">
+              <div className="relative mx-auto aspect-[1320/810] w-full max-w-[520px]">
                 {steps.map((s, i) => (
                   <img
                     key={s.img}
                     src={s.img}
                     alt={s.alt}
-                    width={358}
-                    height={280}
+                    width={1320}
+                    height={810}
                     className={cn(
                       'absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-out',
                       active === i ? 'opacity-100' : 'opacity-0',
