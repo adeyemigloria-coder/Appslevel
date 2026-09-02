@@ -53,7 +53,7 @@ export function DecisionRoom() {
         <SectionHeading
           eyebrow="See the Framework in Action"
           title="Step inside the Decision Room"
-          description="Learn what to investigate, how to analyze it, and how to turn what you discover into a better decision."
+          description="Work through a realistic business situation from understanding the problem to analyzing the evidence and recommending what should happen next."
         />
 
         <div className="mt-12 lg:mt-16 lg:grid lg:grid-cols-[400px_1fr] lg:gap-8">
