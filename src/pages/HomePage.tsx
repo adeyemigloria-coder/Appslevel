@@ -81,7 +81,7 @@ export function HomePage() {
                   key={p.title}
                   variants={fadeUp}
                   className={cn(
-                    'flex w-[348px] max-w-full flex-col rounded-[12px] p-7 lg:h-[262.5px] lg:w-[430px]',
+                    'flex w-[348px] max-w-full flex-col rounded-[12px] p-7 lg:h-[262.5px] lg:w-[430px] lg:p-6',
                     accent
                       ? 'bg-[#1E54CD] shadow-[0_24px_50px_-16px_rgba(30,84,205,0.5)]'
                       : 'border border-border bg-white shadow-[0_24px_50px_-28px_rgba(11,12,43,0.18)]',
@@ -115,7 +115,7 @@ export function HomePage() {
                     href={p.href}
                     variant={accent ? 'glass' : 'primary'}
                     size="lg"
-                    className="mt-8 w-full"
+                    className="mt-8 !h-[51px] w-full lg:mt-6 lg:shrink-0"
                   >
                     {p.cta}
                   </Button>
