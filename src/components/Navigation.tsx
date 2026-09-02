@@ -43,7 +43,7 @@ export function Navigation() {
         >
           <Logo />
 
-          <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-10 md:flex">
             <ul className="flex items-center gap-6">
               {links.map((link) => (
                 <li key={link.href}>
@@ -62,7 +62,7 @@ export function Navigation() {
                 variant="white"
                 size="md"
                 newTab
-                className="!shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)]"
+                className="border border-[#F9F9F9] !shadow-none"
               >
                 Sign in
               </Button>
@@ -113,7 +113,7 @@ export function Navigation() {
                     fullWidthMobile
                     newTab
                     onClick={() => setOpen(false)}
-                    className="!shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)]"
+                    className="border border-[#F9F9F9] !shadow-none"
                   >
                     Sign in
                   </Button>
