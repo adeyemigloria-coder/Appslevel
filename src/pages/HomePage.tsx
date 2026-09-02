@@ -11,7 +11,7 @@ const paths = [
     label: 'For App Builders',
     title: 'I Build Digital Products',
     description:
-      'For teams building apps, games and digital platforms who need clarity across acquisition, retention and monetization.',
+      'For teams building apps, games, and platforms focused on growth, retention, and monetization.',
     cta: 'Explore the Platform',
     href: '/platform',
   },
@@ -115,7 +115,7 @@ export function HomePage() {
                     href={p.href}
                     variant={accent ? 'glass' : 'primary'}
                     size="lg"
-                    className="mt-8 !h-[51px] w-full lg:mt-6 lg:shrink-0"
+                    className="mt-8 !h-[51px] w-full lg:mt-auto lg:shrink-0"
                   >
                     {p.cta}
                   </Button>
