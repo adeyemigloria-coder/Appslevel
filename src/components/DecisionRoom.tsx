@@ -93,7 +93,7 @@ export function DecisionRoom() {
 
           {/* Sticky, gradient-framed mockup that crossfades as its step scrolls into view (desktop). */}
           <div className="hidden lg:block">
-            <div className="sticky top-28 flex h-[80vh] items-center">
+            <div className="sticky top-28 flex h-[80vh] items-center justify-end">
               <div className="h-[564px] w-[546px] rounded-[24px] border border-[#EEEEEE] bg-gradient-to-b from-[#FCFCFC] to-[#FBFBFC] px-[56px] py-[80px]">
                 <div className="relative h-full w-full">
                   {steps.map((s, i) => (
