@@ -11,7 +11,7 @@ const paths = [
     label: 'For App Builders',
     title: 'I Build Digital Products',
     description:
-      'For teams building apps, games and digital platforms who need clarity across acquisition, retention and monetization.',
+      'For teams building apps, games, and platforms focused on growth, retention, and monetization.',
     cta: 'Explore the Platform',
     href: '/platform',
   },
@@ -72,7 +72,7 @@ export function HomePage() {
             variants={stagger(0.12, 0.15)}
             initial="hidden"
             animate="show"
-            className="mx-auto mt-14 flex max-w-[720px] flex-wrap justify-center gap-4 sm:mt-16"
+            className="mx-auto mt-14 flex max-w-[720px] flex-wrap justify-center gap-4 sm:mt-16 lg:h-[279px] lg:w-[872px] lg:max-w-[872px] lg:flex-nowrap lg:items-center lg:gap-3"
           >
             {paths.map((p) => {
               const accent = p.tone === 'accent'
@@ -81,7 +81,7 @@ export function HomePage() {
                   key={p.title}
                   variants={fadeUp}
                   className={cn(
-                    'flex w-[348px] max-w-full flex-col rounded-[12px] p-7',
+                    'flex w-[348px] max-w-full flex-col rounded-[12px] p-7 lg:h-[262.5px] lg:w-[430px] lg:p-6',
                     accent
                       ? 'bg-[#1E54CD] shadow-[0_24px_50px_-16px_rgba(30,84,205,0.5)]'
                       : 'border border-border bg-white shadow-[0_24px_50px_-28px_rgba(11,12,43,0.18)]',
@@ -115,7 +115,7 @@ export function HomePage() {
                     href={p.href}
                     variant={accent ? 'glass' : 'primary'}
                     size="lg"
-                    className="mt-8 w-full"
+                    className="mt-8 !h-[51px] w-full lg:mt-auto lg:shrink-0"
                   >
                     {p.cta}
                   </Button>
