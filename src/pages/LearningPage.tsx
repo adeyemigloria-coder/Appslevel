@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Hero } from '../components/Hero'
 import { ProgramFoundation } from '../components/ProgramFoundation'
 import { CoreProgram } from '../components/CoreProgram'
-import { DecisionFramework } from '../components/DecisionFramework'
 import { DecisionRoom } from '../components/DecisionRoom'
 import { IndustryTrack } from '../components/IndustryTrack'
 import { HowItWorks } from '../components/HowItWorks'
@@ -20,7 +19,6 @@ export function LearningPage() {
       <Hero />
       <ProgramFoundation />
       <CoreProgram />
-      <DecisionFramework />
       <DecisionRoom />
       <IndustryTrack />
       <HowItWorks />
