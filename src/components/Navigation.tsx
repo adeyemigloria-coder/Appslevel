@@ -56,9 +56,14 @@ export function Navigation() {
                 </li>
               ))}
             </ul>
-            <Button href={learningRoutes.signUp} size="md" newTab>
-              Get Started
-            </Button>
+            <div className="flex items-center gap-3">
+              <Button href={learningRoutes.signIn} variant="white" size="md" newTab>
+                Sign in
+              </Button>
+              <Button href={learningRoutes.signUp} size="md" newTab>
+                Get Started
+              </Button>
+            </div>
           </div>
 
           <button
@@ -94,7 +99,10 @@ export function Navigation() {
                     </li>
                   ))}
                 </ul>
-                <div className="pt-4">
+                <div className="flex flex-col gap-3 pt-4">
+                  <Button href={learningRoutes.signIn} variant="white" size="lg" fullWidthMobile newTab onClick={() => setOpen(false)}>
+                    Sign in
+                  </Button>
                   <Button href={learningRoutes.signUp} size="lg" fullWidthMobile newTab onClick={() => setOpen(false)}>
                     Get Started
                   </Button>

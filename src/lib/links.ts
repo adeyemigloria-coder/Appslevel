@@ -9,6 +9,8 @@ const LEARNING_ORIGIN = (
 
 /** Auth/app destinations on the learning platform. */
 export const learningRoutes = {
+  /** Sign in (existing users). */
+  signIn: `${LEARNING_ORIGIN}/auth/sign-in`,
   /** Get Started / Explore Starter Lessons. */
   signUp: `${LEARNING_ORIGIN}/auth/sign-up`,
   /** Request Pilot Access (Platform). */
