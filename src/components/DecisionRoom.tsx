@@ -82,7 +82,10 @@ export function DecisionRoom() {
                   </div>
                 </div>
 
-                <h3 className="text-[32px] font-semibold leading-tight tracking-tight text-foreground">
+                <span className="block text-[32px] font-semibold leading-tight text-accent">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-2 text-[32px] font-semibold leading-tight tracking-tight text-foreground">
                   {s.title}
                 </h3>
                 <p className="mt-3 text-[16px] font-normal leading-relaxed text-muted lg:max-w-md">
