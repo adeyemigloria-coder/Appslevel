@@ -62,7 +62,7 @@ export function Navigation() {
                 variant="white"
                 size="md"
                 newTab
-                className="border border-[#F9F9F9] !shadow-none"
+                className="!shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)]"
               >
                 Sign in
               </Button>
@@ -113,7 +113,7 @@ export function Navigation() {
                     fullWidthMobile
                     newTab
                     onClick={() => setOpen(false)}
-                    className="border border-[#F9F9F9] !shadow-none"
+                    className="!shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)]"
                   >
                     Sign in
                   </Button>
