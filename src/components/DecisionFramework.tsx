@@ -56,11 +56,9 @@ export function DecisionFramework() {
             <motion.div
               key={s.n}
               variants={fadeUp}
-              className="rounded-2xl border border-border bg-white p-7 shadow-card"
+              className="rounded-[10px] border border-[#EEEEEE] bg-gradient-to-b from-white to-[#FBFBFC] p-7"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-lg font-semibold text-accent">
-                {s.n}
-              </span>
+              <span className="text-[40px] font-semibold leading-none text-[#121826]/30">{s.n}</span>
               <h3 className="mt-5 text-lg font-semibold tracking-tight text-foreground">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
             </motion.div>
