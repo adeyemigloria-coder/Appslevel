@@ -42,7 +42,7 @@ export function Hero() {
         >
           <motion.h1
             variants={item}
-            className="text-[38px] font-medium leading-[1.1] tracking-[-0.055em] text-foreground sm:text-[56px] lg:text-[64px]"
+            className="text-[60px] font-medium leading-[1.1] tracking-[-0.055em] text-foreground"
           >
             Decision-Driven Analytics
             <br className="hidden sm:block" /> for Real-World Problems

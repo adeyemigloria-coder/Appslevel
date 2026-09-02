@@ -52,7 +52,7 @@ export function HomePage() {
           >
             <motion.h1
               variants={fadeUp}
-              className="text-[38px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[64px]"
+              className="text-[60px] font-medium leading-[1.05] tracking-[-0.03em] text-foreground"
             >
               Understand. Engage.
               <br />

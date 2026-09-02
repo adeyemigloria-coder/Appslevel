@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { Button } from './Button'
@@ -14,19 +14,10 @@ const links = [
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
-  const lastY = useRef(0)
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 8)
-      // Hide when scrolling down past the nav; reveal when scrolling up or near the top.
-      const goingDown = y > lastY.current
-      setHidden(y > 80 && goingDown)
-      lastY.current = y
-    }
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -40,11 +31,7 @@ export function Navigation() {
   }, [open])
 
   return (
-    <motion.header
-      className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4"
-      animate={{ y: hidden && !open ? '-120%' : '0%' }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-    >
+    <motion.header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
       <div className="container-page">
         <nav
           className={cn(
@@ -56,7 +43,7 @@ export function Navigation() {
         >
           <Logo />
 
-          <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-10 md:flex">
             <ul className="flex items-center gap-6">
               {links.map((link) => (
                 <li key={link.href}>
@@ -69,9 +56,20 @@ export function Navigation() {
                 </li>
               ))}
             </ul>
-            <Button href={learningRoutes.signUp} size="md" newTab>
-              Get Started
-            </Button>
+            <div className="flex items-center gap-3">
+              <Button
+                href={learningRoutes.signIn}
+                variant="white"
+                size="md"
+                newTab
+                className="border border-[#F9F9F9] !shadow-none"
+              >
+                Sign in
+              </Button>
+              <Button href={learningRoutes.signUp} size="md" newTab>
+                Get Started
+              </Button>
+            </div>
           </div>
 
           <button
@@ -107,7 +105,18 @@ export function Navigation() {
                     </li>
                   ))}
                 </ul>
-                <div className="pt-4">
+                <div className="flex flex-col gap-3 pt-4">
+                  <Button
+                    href={learningRoutes.signIn}
+                    variant="white"
+                    size="lg"
+                    fullWidthMobile
+                    newTab
+                    onClick={() => setOpen(false)}
+                    className="border border-[#F9F9F9] !shadow-none"
+                  >
+                    Sign in
+                  </Button>
                   <Button href={learningRoutes.signUp} size="lg" fullWidthMobile newTab onClick={() => setOpen(false)}>
                     Get Started
                   </Button>
