@@ -6,21 +6,21 @@ const steps = [
   {
     img: '/assets/decision-room-1.png',
     alt: 'Decision Room: a short-response prompt framing the problem before analysis',
-    title: 'Turn a real business problem into a clear question.',
+    title: 'Understand the Challenge',
     description:
       'Understand the business context, identify the real challenge, and frame the questions that will guide your analysis.',
   },
   {
     img: '/assets/decision-room-2.png',
     alt: 'Decision Room: a SQL dashboard comparing retention against a baseline',
-    title: 'Use data to uncover what’s really happening.',
+    title: 'Analyze the Evidence',
     description:
       'Use SQL, tables, and visualizations to investigate the data, uncover patterns, and determine what the evidence is telling you.',
   },
   {
     img: '/assets/decision-room-3.png',
     alt: 'Decision Room: recommended next steps with supporting evidence',
-    title: 'Turn your analysis into a confident recommendation.',
+    title: 'Present Your Decision',
     description:
       'Connect your findings to the business problem, explain your reasoning, and recommend a clear next step with measurable impact.',
   },
