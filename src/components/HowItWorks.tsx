@@ -13,21 +13,21 @@ interface Step {
 const steps: Step[] = [
   {
     card: '/assets/hiw-card-1.svg',
-    title: 'Start with core program',
+    title: 'Learn the fundamentals',
     description:
-      'Learn to read data, frame problems, and reason to a decision through real business scenarios in the Decision Room.',
+      'Start with practical lessons designed to make data concepts simple and easy to understand. Build your foundation at your own pace, without feeling overwhelmed.',
   },
   {
     card: '/assets/hiw-card-2.svg',
-    title: 'Specialize in an industry track',
+    title: 'Practice with real-world scenarios',
     description:
-      'Apply your skills to the tools, metrics, and judgment calls specific to the field you want to work in.',
+      'Turn what you learn into practical skills through exercises, examples, and real-world problems. Apply each concept as you go and build confidence through practice.',
   },
   {
     card: '/assets/hiw-card-3.svg',
-    title: 'Get hired, and grow',
+    title: 'Build skills that move you forward',
     description:
-      'Apply for roles with a portfolio that proves your skills while you refer others and earn as they join.',
+      'Track your progress, strengthen your decision-making skills, and put your knowledge to work. By the end, you’ll have the confidence to use data effectively in real-world situations.',
   },
 ]
 
