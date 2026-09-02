@@ -13,6 +13,8 @@ interface SectionHeadingProps {
   onDark?: boolean
   className?: string
   maxWidth?: string
+  /** Max-width utility for the description (centered layouts). */
+  descriptionMaxWidth?: string
   /** Heading level to render. Defaults to h2; use h1 for a page's main title. */
   as?: 'h1' | 'h2'
 }
@@ -26,6 +28,7 @@ export function SectionHeading({
   onDark = false,
   className,
   maxWidth = 'max-w-2xl',
+  descriptionMaxWidth = 'max-w-xl',
   as = 'h2',
 }: SectionHeadingProps) {
   const Heading = as === 'h1' ? motion.h1 : motion.h2
@@ -63,7 +66,7 @@ export function SectionHeading({
           className={cn(
             'mt-4 text-md sm:text-lg',
             onDark ? 'text-white/70' : 'text-muted',
-            align === 'center' && 'mx-auto max-w-xl',
+            align === 'center' && cn('mx-auto', descriptionMaxWidth),
           )}
         >
           {description}

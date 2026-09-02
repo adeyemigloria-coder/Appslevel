@@ -53,6 +53,7 @@ export function DecisionRoom() {
         <SectionHeading
           eyebrow="See the Framework in Action"
           title="Step inside the Decision Room"
+          descriptionMaxWidth="max-w-2xl"
           description="Work through a realistic business situation from understanding the problem to analyzing the evidence and recommending what should happen next."
         />
 
