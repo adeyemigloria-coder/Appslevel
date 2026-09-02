@@ -15,19 +15,19 @@ const steps: Step[] = [
     card: '/assets/hiw-card-1.svg',
     title: 'Learn the fundamentals',
     description:
-      'Start with practical lessons designed to make data concepts simple and easy to understand. Build your foundation at your own pace, without feeling overwhelmed.',
+      'Start with practical lessons designed to make data concepts simple and easy to understand.',
   },
   {
     card: '/assets/hiw-card-2.svg',
     title: 'Practice with real-world scenarios',
     description:
-      'Turn what you learn into practical skills through exercises, examples, and real-world problems. Apply each concept as you go and build confidence through practice.',
+      'Turn what you learn into practical skills through exercises, examples, and real-world problems.',
   },
   {
     card: '/assets/hiw-card-3.svg',
     title: 'Build skills that move you forward',
     description:
-      'Track your progress, strengthen your decision-making skills, and put your knowledge to work. By the end, you’ll have the confidence to use data effectively in real-world situations.',
+      'By the end, you’ll have the confidence to use data effectively in real-world situations.',
   },
 ]
 
