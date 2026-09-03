@@ -135,8 +135,7 @@ export function GrowthPartnerPage() {
             {/* Right: photo with floating dashboard card */}
             <motion.div
               initial={{ opacity: 0, y: 150 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ type: 'spring', stiffness: 320, damping: 70, mass: 1, delay: 0.15 }}
               className="relative mx-auto w-full max-w-md lg:mr-0"
             >
@@ -145,6 +144,7 @@ export function GrowthPartnerPage() {
                 alt="Growth partners learning together"
                 className="aspect-[4/5] w-full rounded-[10px] object-cover"
                 loading="eager"
+                decoding="async"
               />
               <div className="absolute -bottom-6 left-4 right-4 rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-5 shadow-card-lg sm:right-auto sm:w-[300px] sm:-left-16 lg:-left-28">
                 <div className="flex items-center justify-between">

@@ -167,8 +167,9 @@ export function PlatformPage() {
               <motion.img
                 src="/assets/platform-hero.png"
                 alt="AppsLevel analytics dashboard showing retention, user metrics, and a mobile games breakdown"
-                width={3163}
-                height={2228}
+                width={1500}
+                height={1056}
+                decoding="async"
                 className="h-auto w-full max-w-[640px] lg:max-w-none"
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
