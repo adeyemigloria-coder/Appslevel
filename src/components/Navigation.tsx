@@ -98,7 +98,7 @@ export function Navigation() {
                       <Link
                         to={link.href}
                         onClick={() => setOpen(false)}
-                        className="block border-b border-border/60 py-3.5 text-lg font-medium text-foreground"
+                        className="block py-3.5 text-lg font-medium text-foreground"
                       >
                         {link.label}
                       </Link>
