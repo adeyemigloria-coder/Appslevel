@@ -5,21 +5,27 @@ import { cn } from '../lib/cn'
 const steps = [
   {
     img: '/assets/decision-room-1.png',
-    alt: 'Decision Room: a short-response prompt framing the problem before analysis',
+    w: 1311,
+    h: 894,
+    alt: 'Decision Room short-response assessment framing the problem before analysis',
     title: 'Understand the Challenge',
     description:
       'Understand the business context, identify the real challenge, and frame the questions that will guide your analysis.',
   },
   {
     img: '/assets/decision-room-2.png',
-    alt: 'Decision Room: a SQL dashboard comparing retention against a baseline',
+    w: 1311,
+    h: 993,
+    alt: 'Decision Room SQL dashboard visualizing users by platform',
     title: 'Analyze the Evidence',
     description:
       'Use SQL, tables, and visualizations to investigate the data, uncover patterns, and determine what the evidence is telling you.',
   },
   {
     img: '/assets/decision-room-3.png',
-    alt: 'Decision Room: recommended next steps with supporting evidence',
+    w: 1311,
+    h: 993,
+    alt: 'Decision Room analysis screen with business data for presenting a recommendation',
     title: 'Present Your Decision',
     description:
       'Connect your findings to the business problem, explain your reasoning, and recommend a clear next step with measurable impact.',
@@ -75,8 +81,8 @@ export function DecisionRoom() {
                     <img
                       src={s.img}
                       alt={s.alt}
-                      width={1320}
-                      height={810}
+                      width={s.w}
+                      height={s.h}
                       className="h-auto w-full rounded-xl"
                     />
                   </div>
@@ -105,8 +111,8 @@ export function DecisionRoom() {
                       key={s.img}
                       src={s.img}
                       alt={s.alt}
-                      width={1320}
-                      height={810}
+                      width={s.w}
+                      height={s.h}
                       className={cn(
                         'absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-out',
                         active === i ? 'opacity-100' : 'opacity-0',
