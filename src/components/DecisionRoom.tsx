@@ -23,7 +23,7 @@ const steps = [
   },
   {
     img: '/assets/decision-room-3.png',
-    w: 1311,
+    w: 1308,
     h: 993,
     alt: 'Decision Room analysis screen with business data for presenting a recommendation',
     title: 'Present Your Decision',
