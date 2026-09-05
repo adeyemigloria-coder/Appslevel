@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { SectionHeading } from './ui/SectionHeading'
+import { Button } from './Button'
+import { learningRoutes } from '../lib/links'
 import { cn } from '../lib/cn'
 
 const steps = [
@@ -29,6 +31,7 @@ const steps = [
     title: 'Present Your Decision',
     description:
       'Connect your findings to the business problem, explain your reasoning, and recommend a clear next step with measurable impact.',
+    cta: 'Get Started Now',
   },
 ]
 
@@ -97,6 +100,13 @@ export function DecisionRoom() {
                 <p className="mt-3 text-[16px] font-normal leading-relaxed text-muted lg:max-w-md">
                   {s.description}
                 </p>
+                {s.cta && (
+                  <div className="mt-8">
+                    <Button href={learningRoutes.signUp} size="lg" newTab>
+                      {s.cta}
+                    </Button>
+                  </div>
+                )}
               </div>
             ))}
           </div>
