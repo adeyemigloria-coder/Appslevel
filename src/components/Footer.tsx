@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Linkedin, Instagram, Twitter } from 'lucide-react'
 import { Logo } from './Logo'
@@ -36,7 +37,26 @@ const socials = [
 const inner =
   'mx-auto w-[calc(100%-32px)] max-w-[1712px] sm:w-[calc(100%-128px)] lg:w-[calc(100%-208px)]'
 
-export function Footer({ showCta = true }: { showCta?: boolean }) {
+export function Footer({
+  showCta = true,
+  ctaTitle = (
+    <>
+      Ready to Advance
+      <br /> Your Career?
+    </>
+  ),
+  ctaBody = 'Build the analytics skills that companies value most through real projects, real data, and a clear, practical learning system.',
+  ctaButtonLabel = 'Explore our Programs',
+  ctaButtonHref = '/learning#programs',
+  ctaButtonNewTab = false,
+}: {
+  showCta?: boolean
+  ctaTitle?: ReactNode
+  ctaBody?: ReactNode
+  ctaButtonLabel?: string
+  ctaButtonHref?: string
+  ctaButtonNewTab?: boolean
+}) {
   return (
     <footer className="relative isolate pt-6 sm:pt-10">
       {/* Layer 2 — Blue CTA panel, sits above the grey background. */}
@@ -70,21 +90,19 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
               variants={fadeUp}
               className="text-3xl font-semibold tracking-[-0.02em] text-white sm:text-[48px] sm:leading-[1.1]"
             >
-              Ready to Advance
-              <br /> Your Career?
+              {ctaTitle}
             </motion.h2>
 
             <motion.p
               variants={fadeUp}
               className="mx-auto mt-5 max-w-[640px] text-md text-white/80 sm:text-lg"
             >
-              Build the analytics skills that companies value most through real projects, real
-              data, and a clear, practical learning system.
+              {ctaBody}
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-9 flex justify-center">
-              <Button href="/learning#programs" size="lg" variant="white">
-                Explore our Programs
+              <Button href={ctaButtonHref} size="lg" variant="white" newTab={ctaButtonNewTab}>
+                {ctaButtonLabel}
               </Button>
             </motion.div>
           </motion.div>

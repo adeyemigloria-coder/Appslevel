@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Copy } from 'lucide-react'
-import { SectionHeading, Accent } from '../components/ui/SectionHeading'
+import { SectionHeading } from '../components/ui/SectionHeading'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { Button } from '../components/Button'
 import { FAQ } from '../components/FAQ'
@@ -28,53 +27,46 @@ const dashboardStats = [
 const steps = [
   {
     n: '01',
-    title: 'Register to Become a Growth Partner',
-    description: 'Choose Individual/Student or Organization to apply. Get your unique Growth ID.',
+    title: 'Get Your Unique Referral Link',
+    description:
+      'Complete your application and get your unique Growth ID and dashboard to start referring and earning.',
   },
   {
     n: '02',
-    title: 'Share Your Unique Growth ID',
+    title: 'Share Your Referral Link & Start Growing',
     description:
-      'Share your unique Growth ID with friends, classmates, colleagues, or your community.',
+      'Share your link with friends, classmates, colleagues, or anyone in your network who could benefit from AppsLevel.',
   },
   {
     n: '03',
-    title: 'Earn 20% on every active subscription',
+    title: 'Earn 20% on Every Active Subscription',
     description:
-      'Earn 20% recurring commission on every active subscription through your Growth ID.',
+      'Earn 20% recurring commission on every active subscription made through your Referral Link.',
   },
   {
     n: '04',
     title: 'Track Your Earnings & Get Paid',
     description:
-      'Track referrals, earnings, and payouts in your dashboard. Get paid after each billing cycle.',
+      'Track your referrals, earnings, and payouts from your dashboard. Get paid after each billing cycle.',
   },
 ]
 
 const gpFaqs = [
   {
-    q: 'How much can I earn as a Growth Partner?',
-    a: 'You earn 20% recurring commission on every active subscription generated through your unique Growth ID — for as long as those referrals stay subscribed.',
+    q: 'How does the referral program work?',
+    a: 'Sign up for the referral program, get your unique Referral Link, and share it with your network. When someone signs up and subscribes through your link, you earn 20% recurring commission for as long as they stay subscribed.',
   },
   {
-    q: 'Who can apply to become a Growth Partner?',
-    a: 'Anyone — individuals, students, and organisations. Choose the partner path that fits you when you apply, and you’ll get your unique Growth ID.',
+    q: 'When do I get paid?',
+    a: 'Payouts are processed after each billing cycle, once we’ve confirmed that your referral’s subscription was active during that cycle.',
   },
   {
-    q: 'How and when do I get paid?',
-    a: 'Track your referrals and earnings in your dashboard and get paid after each billing cycle, once you reach the minimum payout threshold.',
+    q: 'How long do I earn from my referrals?',
+    a: 'You earn 20% recurring commission for the lifetime of each active subscription referred through your Referral Link.',
   },
   {
-    q: 'How do I share my Growth ID?',
-    a: 'Share your unique Growth ID or referral link with friends, classmates, colleagues, or your wider community — anyone who subscribes through it is credited to you.',
-  },
-  {
-    q: 'Is there any cost to join?',
-    a: 'No. Applying to become a Growth Partner is completely free.',
-  },
-  {
-    q: 'How do I track my referrals and earnings?',
-    a: 'Your Growth Dashboard shows everyone you’ve invited, who signed up, active learners, and your earnings — updated every 24 hours.',
+    q: 'Who can join the referral program?',
+    a: 'Anyone. Whether you’re an individual, a student, or simply someone who wants to share AppsLevel with your network, you can join the referral program and earn from your referrals.',
   },
 ]
 
@@ -102,17 +94,16 @@ export function GrowthPartnerPage() {
                 variants={springUp}
                 className="mt-5 text-[34px] font-semibold leading-[1.06] tracking-[-0.02em] text-foreground sm:text-[52px]"
               >
-                Learn data. Share it.
-                <br /> Earn as others grow.
+                Share. Earn.
+                <br /> Stack your rewards.
               </motion.h1>
               <motion.p variants={springUp} className="mt-6 max-w-xl text-md text-muted sm:text-lg">
-                Help more people build practical data skills while earning recurring rewards. Share
-                your Growth ID, and earn 20% from every active subscription generated through your
-                referrals.
+                Help more people build practical data skills. Refer AppsLevel to friends,
+                classmates, colleagues, or your community and earn rewards as they keep learning.
               </motion.p>
               <motion.div variants={springUp} className="mt-9">
                 <Button href={learningRoutes.growthPartner} size="lg" newTab>
-                  Register to Become a Partner
+                  Start Referring
                 </Button>
               </motion.div>
               <motion.div variants={springUp} className="mt-8 flex items-center gap-4">
@@ -127,7 +118,7 @@ export function GrowthPartnerPage() {
                   ))}
                 </div>
                 <p className="max-w-xs text-sm text-muted">
-                  Join 100+ students and organizations already making an impact.
+                  Join 100+ people already making an impact.
                 </p>
               </motion.div>
             </motion.div>
@@ -173,7 +164,7 @@ export function GrowthPartnerPage() {
         <div className="container-page">
           <SectionHeading
             title="How it works"
-            description="Start earning in four simple steps. Share AppsLevel with your network and earn 20% on every active subscription you refer."
+            description="Start earning in four simple steps. Refer AppsLevel to your network and earn a 20% recurring commission on every active subscription you refer."
           />
           <motion.div
             variants={stagger(0.08)}
@@ -189,7 +180,7 @@ export function GrowthPartnerPage() {
                 className="rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-8"
               >
                 <span className="text-2xl font-semibold text-accent">{s.n}</span>
-                <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-foreground">
+                <h3 className="mt-5 text-lg font-semibold leading-snug tracking-tight text-foreground">
                   {s.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{s.description}</p>
@@ -199,121 +190,66 @@ export function GrowthPartnerPage() {
         </div>
       </section>
 
-      {/* Who can become a Growth Partner */}
-      <section className="bg-[#f6f7f9] py-20 sm:py-24 lg:py-28">
+      {/* Who can join the referral program */}
+      <section className="py-20 sm:py-24 lg:py-28">
         <div className="container-page">
-          <SectionHeading
-            eyebrow="Who can become a Growth Partner"
-            title={
-              <>
-                For people who want to grow <Accent>and help others grow</Accent> along the way.
-              </>
-            }
-            description="Whether you’re building a side income, growing your campus network, or scaling learning across an organisation, there’s a partner path shaped for you."
-          />
-
-          <motion.div
-            variants={stagger(0.1)}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportReveal}
-            className="mt-14 grid gap-[18px] lg:grid-cols-3"
-          >
-            {/* Individuals */}
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            {/* Image */}
             <motion.div
-              variants={springUp}
-              className="flex flex-col rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-8"
+              initial={{ opacity: 0, y: 80 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 70, mass: 1, delay: 0.1 }}
             >
-              <h3 className="text-xl font-semibold tracking-tight text-foreground">Individuals</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
-                Earn as you introduce friends, family, and your wider network to AppsLevel. A simple
-                way to build recurring income around something you’re already excited to share.
-              </p>
-              <div className="mt-6 rounded-[10px] border border-border bg-surface/50 p-4">
-                <div className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-white px-3 py-2">
-                  <span className="truncate text-sm text-muted">appslvl.co/your-link</span>
-                  <button className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent">
-                    <Copy className="h-3.5 w-3.5" /> Copy
-                  </button>
-                </div>
-                <div className="mt-3 flex items-end justify-between">
-                  <div>
-                    <p className="text-2xl font-semibold tracking-tight text-foreground">$240</p>
-                    <p className="text-xs text-muted">earned this month</p>
-                  </div>
-                  <span className="rounded-md bg-success-soft px-2 py-1 text-xs font-semibold text-success">
-                    18%
-                  </span>
-                </div>
-              </div>
+              <img
+                src="/assets/gp-referral.jpg"
+                alt="Two professionals reviewing data together at a desk"
+                width={1249}
+                height={703}
+                loading="lazy"
+                decoding="async"
+                className="h-[360px] w-full rounded-[16px] object-cover sm:h-[460px] lg:h-[536px]"
+              />
             </motion.div>
 
-            {/* Students */}
+            {/* Copy */}
             <motion.div
-              variants={springUp}
-              className="flex flex-col rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-8"
+              variants={stagger(0.1)}
+              initial="hidden"
+              whileInView="show"
+              viewport={viewportReveal}
             >
-              <h3 className="text-xl font-semibold tracking-tight text-foreground">Students</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
-                Turn your campus into a launchpad. Help classmates build in-demand data skills,
-                sharpen your own portfolio, and earn steady rewards while you study.
-              </p>
-              <div className="mt-6 rounded-[10px] border border-border bg-surface/50 p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted">Campus referrals</span>
-                  <span className="text-sm font-semibold text-foreground">8 / 20</span>
-                </div>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-2">
-                  <div className="h-full rounded-full bg-accent" style={{ width: '40%' }} />
-                </div>
-              </div>
+              <motion.div variants={springUp}>
+                <Eyebrow>Who can join the referral program?</Eyebrow>
+              </motion.div>
+              <motion.h2
+                variants={springUp}
+                className="mt-5 text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[44px]"
+              >
+                For anyone who wants to grow and help others grow along the way.
+              </motion.h2>
+              <motion.p
+                variants={springUp}
+                className="mt-5 max-w-xl text-md leading-relaxed text-muted sm:text-lg"
+              >
+                Know someone who could benefit from practical data skills? Share AppsLevel with your
+                network and earn recurring income when they subscribe through your Referral Link.
+              </motion.p>
+              <motion.div variants={springUp} className="mt-8">
+                <Button href={learningRoutes.growthPartner} size="lg" newTab>
+                  Start Referring
+                </Button>
+              </motion.div>
             </motion.div>
-
-            {/* Organisations */}
-            <motion.div
-              variants={springUp}
-              className="flex flex-col rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-8"
-            >
-              <h3 className="text-xl font-semibold tracking-tight text-foreground">Organisations</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
-                Upskill your team or organisation with AppsLevel and earn ongoing rewards as your
-                members keep learning and growing together.
-              </p>
-              <div className="mt-6 rounded-[10px] border border-border bg-surface/50 p-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <p className="text-xs text-muted">Active learners</p>
-                    <p className="mt-1 text-xl font-semibold tracking-tight text-foreground">128</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted">Monthly reward</p>
-                    <p className="mt-1 text-xl font-semibold tracking-tight text-foreground">
-                      $2,340
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-4 flex items-center gap-2">
-                  <div className="flex -space-x-2">
-                    {['A', 'M', 'S', 'K'].map((x) => (
-                      <span
-                        key={x}
-                        className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-accent-soft text-[10px] font-semibold text-accent"
-                      >
-                        {x}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="text-xs text-muted">+124 members</span>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <FAQ
         items={gpFaqs}
         description="Everything you need to know about the AppsLevel Growth Partner program — from earnings and eligibility to payouts and tracking."
+        contactTitle="Represent a school, organization, or community?"
+        contactBody="Bring AppsLevel to your learners, team, or members. Let’s build something that works for your group."
       />
     </main>
   )
