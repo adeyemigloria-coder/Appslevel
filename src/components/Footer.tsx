@@ -13,7 +13,7 @@ const columns = [
     title: 'Company',
     links: [
       { label: 'About', href: '/about' },
-      { label: 'Growth Partner', href: '/growth-partner' },
+      { label: 'Refer and Earn', href: '/refer-earn' },
       { label: 'Contact', href: '/contact' },
       { label: 'FAQs', href: '/faqs' },
     ],

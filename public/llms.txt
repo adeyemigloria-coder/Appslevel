@@ -12,7 +12,7 @@ AppsLevel has two sides that share one mission — helping people make better de
 - [Home](https://appslevel.vercel.app/): Overview for both game builders and data learners.
 - [Platform](https://appslevel.vercel.app/platform): Player analytics platform for game studios.
 - [Learning](https://appslevel.vercel.app/learning): Guided program to learn data analytics and decision-making.
-- [Growth Partner](https://appslevel.vercel.app/growth-partner): Earn 20% recurring commission by referring subscribers.
+- [Refer and Earn](https://appslevel.vercel.app/refer-earn): Earn 20% recurring commission by referring subscribers.
 - [About](https://appslevel.vercel.app/about): The company mission, vision, and values.
 - [Contact](https://appslevel.vercel.app/contact): Reach the team for enterprise learning, demos, partnerships, or support.
 - [FAQs](https://appslevel.vercel.app/faqs): Common questions about the platform, learning, and growth partner program.

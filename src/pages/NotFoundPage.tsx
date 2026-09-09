@@ -4,7 +4,7 @@ import { Link } from '../lib/router'
 const quickLinks = [
   { label: 'Platform', href: '/platform' },
   { label: 'Learning', href: '/learning' },
-  { label: 'Growth Partner', href: '/growth-partner' },
+  { label: 'Refer and Earn', href: '/refer-earn' },
   { label: 'Contact', href: '/contact' },
 ]
 

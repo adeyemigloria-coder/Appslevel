@@ -68,6 +68,14 @@ const gpFaqs = [
     q: 'Who can join the referral program?',
     a: 'Anyone. Whether you’re an individual, a student, or simply someone who wants to share AppsLevel with your network, you can join the referral program and earn from your referrals.',
   },
+  {
+    q: 'When will I receive my earnings?',
+    a: 'Earnings are paid monthly after each billing cycle closes, once your commissions are confirmed.',
+  },
+  {
+    q: 'How can I track my referrals and earnings?',
+    a: 'Your Referral Dashboard lets you track clicks, sign-ups, active subscribers, commissions, and payouts in one place.',
+  },
 ]
 
 export function GrowthPartnerPage() {
@@ -88,13 +96,13 @@ export function GrowthPartnerPage() {
               animate="show"
             >
               <motion.div variants={springUp}>
-                <Eyebrow>Growth Partners</Eyebrow>
+                <Eyebrow>Refer and Earn</Eyebrow>
               </motion.div>
               <motion.h1
                 variants={springUp}
                 className="mt-5 text-[34px] font-semibold leading-[1.06] tracking-[-0.02em] text-foreground sm:text-[52px]"
               >
-                Share. Earn.
+                Refer. Earn.
                 <br /> Stack your rewards.
               </motion.h1>
               <motion.p variants={springUp} className="mt-6 max-w-xl text-md text-muted sm:text-lg">
@@ -103,7 +111,7 @@ export function GrowthPartnerPage() {
               </motion.p>
               <motion.div variants={springUp} className="mt-9">
                 <Button href={learningRoutes.growthPartner} size="lg" newTab>
-                  Start Referring
+                  Start Referring Now
                 </Button>
               </motion.div>
               <motion.div variants={springUp} className="mt-8 flex items-center gap-4">
@@ -237,7 +245,7 @@ export function GrowthPartnerPage() {
               </motion.p>
               <motion.div variants={springUp} className="mt-8">
                 <Button href={learningRoutes.growthPartner} size="lg" newTab>
-                  Start Referring
+                  Start Referring Now
                 </Button>
               </motion.div>
             </motion.div>

@@ -31,17 +31,31 @@ const ROUTES: Record<string, ComponentType> = {
   '/contact': ContactPage,
   '/about': AboutPage,
   '/platform': PlatformPage,
-  '/growth-partner': GrowthPartnerPage,
+  '/refer-earn': GrowthPartnerPage,
   '/faqs': FaqsPage,
   '/privacy-policy': PrivacyPolicyPage,
   '/terms-of-service': TermsOfServicePage,
 }
 
+// Renamed routes. Production serves a 301 from vercel.json; this map resolves
+// the target synchronously so dev/preview and direct SPA loads render the new
+// page with no 404 flash, then the effect cleans the URL bar via replaceState.
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/growth-partner': '/refer-earn',
+}
+
 export default function App() {
-  const path = useLocation()
+  const rawPath = useLocation()
+  const path = LEGACY_REDIRECTS[rawPath] ?? rawPath
   const Matched = ROUTES[path]
   const notFound = !Matched
   const Page = Matched ?? NotFoundPage
+
+  // Rewrite the address bar for a renamed route without adding a history entry.
+  useLayoutEffect(() => {
+    const target = LEGACY_REDIRECTS[rawPath]
+    if (target) window.history.replaceState({}, '', target + window.location.hash)
+  }, [rawPath])
 
   // On a page change, reset to the top before the browser paints so that
   // scroll-reveal animations evaluate their viewport from the top of the new
@@ -61,11 +75,11 @@ export default function App() {
       </Suspense>
       <Footer
         showCta={!notFound && path !== '/'}
-        {...(path === '/growth-partner'
+        {...(path === '/refer-earn'
           ? {
               ctaTitle: 'Ready to help more people build practical data skills?',
               ctaBody: 'Become one of our first Growth Partners.',
-              ctaButtonLabel: 'Start Referring',
+              ctaButtonLabel: 'Start Referring Now',
               ctaButtonHref: learningRoutes.growthPartner,
               ctaButtonNewTab: true,
             }
