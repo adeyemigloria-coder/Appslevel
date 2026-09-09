@@ -4,6 +4,7 @@ import { Navigation } from './components/Navigation'
 import { Footer } from './components/Footer'
 import { Seo } from './components/Seo'
 import { useLocation } from './lib/router'
+import { learningRoutes } from './lib/links'
 
 // Route components are code-split so each page ships as its own chunk and the
 // initial bundle stays small. Named exports are adapted to lazy's default shape.
@@ -58,7 +59,18 @@ export default function App() {
       <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
         <Page />
       </Suspense>
-      <Footer showCta={!notFound && path !== '/'} />
+      <Footer
+        showCta={!notFound && path !== '/'}
+        {...(path === '/growth-partner'
+          ? {
+              ctaTitle: 'Ready to help more people build practical data skills?',
+              ctaBody: 'Become one of our first Growth Partners.',
+              ctaButtonLabel: 'Start Referring',
+              ctaButtonHref: learningRoutes.growthPartner,
+              ctaButtonNewTab: true,
+            }
+          : {})}
+      />
     </div>
   )
 }

@@ -101,9 +101,13 @@ function FAQItem({
 export function FAQ({
   items = defaultFaqs,
   description = 'Everything you need to know about the AppsLevel Learning Program — from course structure and prerequisites to practical projects and career opportunities.',
+  contactTitle,
+  contactBody = 'Still have questions? Our support team is here to help you understand the program, get started, and make the most of your learning experience.',
 }: {
   items?: QA[]
   description?: string
+  contactTitle?: string
+  contactBody?: string
 } = {}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
@@ -135,9 +139,11 @@ export function FAQ({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <p className="text-sm leading-relaxed text-white/85">
-                  Still have questions? Our support team is here to help you understand the program,
-                  get started, and make the most of your learning experience.
+                {contactTitle && (
+                  <p className="text-md font-semibold text-white">{contactTitle}</p>
+                )}
+                <p className={'text-sm leading-relaxed text-white/85' + (contactTitle ? ' mt-2' : '')}>
+                  {contactBody}
                 </p>
                 <Link
                   to="/contact"
