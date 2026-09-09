@@ -48,7 +48,7 @@ export const PAGES: Record<string, PageMeta> = {
     breadcrumb: 'Learning',
     ogImage: '/assets/hero-dashboard.jpg',
   },
-  '/growth-partner': {
+  '/refer-earn': {
     title: 'Growth Partner Program — Earn with AppsLevel',
     description:
       'Share your Growth ID and earn 20% recurring commission on every active subscription you refer. Free to join — for individuals, students, and organisations.',
