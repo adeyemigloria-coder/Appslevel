@@ -147,7 +147,7 @@ export function GrowthPartnerPage() {
               />
               <div className="absolute -bottom-6 left-4 right-4 rounded-[10px] border border-border bg-gradient-to-b from-[#FFFFFF] to-[#FBFBFC] p-5 shadow-card-lg sm:right-auto sm:w-[300px] sm:-left-16 lg:-left-28">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold text-foreground">Your Growth Dashboard</p>
+                  <p className="text-sm font-semibold text-foreground">Your Referral Dashboard</p>
                   <span className="text-xs font-semibold text-accent">View</span>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
